@@ -162,6 +162,7 @@ fieldset { border: 0; padding: 0; margin: 0 0 20px; }
 /* Footer */
 .site-footer { background: var(--charcoal); color: #cfc5b5; padding: 48px 0 28px; font-size: 0.94rem; }
 .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 28px; }
+.footer-grid-4 { grid-template-columns: 1.3fr 0.8fr 1.1fr 1fr; }
 .site-footer h2 { color: #f6efe2; font-size: 1.35rem; margin-bottom: 8px; }
 .site-footer a { color: #e6dccb; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; }
@@ -170,6 +171,7 @@ fieldset { border: 0; padding: 0; margin: 0 0 20px; }
 
 @media (max-width: 960px) {
   .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid-4 { grid-template-columns: repeat(2, 1fr); }
   .hero-grid, .form-layout, .product { grid-template-columns: 1fr; }
   .grid-3, .steps { grid-template-columns: 1fr; }
 }
@@ -199,3 +201,10 @@ fieldset { border: 0; padding: 0; margin: 0 0 20px; }
 .faq-item summary::after { content: "+"; font-family: var(--sans); font-size: 1.25rem; color: var(--bronze); flex-shrink: 0; }
 .faq-item[open] summary::after { content: "−"; }
 .faq-item p { margin: 12px 0 0; color: var(--ink-2); }
+
+/* Breadcrumb (long-tail landing pages) */
+.breadcrumb { margin-bottom: 18px; }
+.breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; color: var(--muted); }
+.breadcrumb li + li::before { content: "/"; margin-right: 6px; color: var(--line-strong); }
+.breadcrumb a { color: var(--muted); text-decoration: none; }
+.breadcrumb a:hover { color: var(--bronze-dark); text-decoration: underline; }
