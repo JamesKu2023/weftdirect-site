@@ -18,10 +18,64 @@
     });
   }
 
+  /* One-click copy: sales email + wholesale inquiry template (contact page) */
+  var copyEmailBtn = document.getElementById("btn-copy-email");
+  var copyTplBtn = document.getElementById("btn-copy-template");
+  var copyStatus = document.getElementById("copy-status");
+  var tplArea = document.getElementById("inquiry-template");
+  var SALES_EMAIL = "sales@weftdirect.com";
+
+  function copyNotice(msg, isError) {
+    if (!copyStatus) return;
+    copyStatus.hidden = false;
+    copyStatus.textContent = msg;
+    copyStatus.classList.toggle("error", !!isError);
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text, okMsg, failMsg, selectEl) {
+    var fail = function () {
+      if (legacyCopy(text)) { copyNotice(okMsg, false); return; }
+      if (selectEl) { try { selectEl.focus(); selectEl.select(); } catch (e) { /* ignore */ } }
+      copyNotice(failMsg, true);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext !== false) {
+      navigator.clipboard.writeText(text).then(function () { copyNotice(okMsg, false); }, fail);
+    } else {
+      fail();
+    }
+  }
+
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener("click", function () {
+      copyText(SALES_EMAIL, "Copied " + SALES_EMAIL + ". Paste it into your email app or webmail.",
+        "Copy was not available. Our address is " + SALES_EMAIL + ".", tplArea);
+    });
+  }
+  if (copyTplBtn && tplArea) {
+    copyTplBtn.addEventListener("click", function () {
+      copyText(tplArea.value, "Inquiry template copied. Fill it in and email it to " + SALES_EMAIL + ".",
+        "Copy was not available. The template is selected below; copy it manually and email it to " + SALES_EMAIL + ".", tplArea);
+    });
+  }
+
   var form = document.getElementById("rfq-form");
   if (!form) return;
 
-  var RECIPIENT = "mackhairproducts@gmail.com";
+  var RECIPIENT = "sales@weftdirect.com";
   var status = document.getElementById("form-status");
   var previewWrap = document.getElementById("preview-wrap");
   var preview = document.getElementById("inquiry-preview");
