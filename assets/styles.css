@@ -377,3 +377,19 @@ img { height: auto; }
   .compare-table.compare-3 th, .compare-table.compare-3 td { padding: 9px 8px; overflow-wrap: anywhere; }
   .compare-table.compare-3 tbody th { width: 24%; }
 }
+
+/* Phase 1: mobile quick-quote bar */
+.mobile-quote-bar { display: none; }
+@media (max-width: 760px) {
+  .mobile-quote-bar {
+    display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(248, 244, 236, 0.97); border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.06);
+  }
+  .mobile-quote-bar .btn { flex: 1; padding: 12px 10px; font-size: 0.92rem; white-space: nowrap; }
+  body { padding-bottom: 78px; }
+  .tier-card h3 { margin-bottom: 4px; }
+}
+.tier-note { margin-top: 18px; }
+.spec-caption { text-align: left; caption-side: bottom; padding-top: 8px; }
