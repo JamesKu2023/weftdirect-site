@@ -3,6 +3,8 @@
   "private": true,
   "description": "Static WeftDirect wholesale site. Unit tests cover the hair bundle calculator.",
   "scripts": {
-    "test": "node --test tests/bundle-calculator.test.js"
+    "test": "node --test tests/bundle-calculator.test.js",
+    "build": "node scripts/build.mjs",
+    "seo-check": "node scripts/seo-check.mjs"
   }
 }

@@ -1,0 +1,1857 @@
+{
+  "pages": [
+    {
+      "file": "index.html",
+      "loc": "https://weftdirect.com/",
+      "header": {
+        "nested": false,
+        "current": "home",
+        "quoteHref": "/quote/",
+        "assetPrefix": "",
+        "pathPrefix": ""
+      },
+      "footer": {
+        "nested": false,
+        "assetPrefix": "",
+        "pathPrefix": "",
+        "brandHtml": "\n          <p>Integrated China-based human hair manufacturer and direct wholesale supplier for overseas salons, wig stores, independent brands and wholesalers.</p>",
+        "guides": [
+          {
+            "href": "virgin-hair-weft-wholesale.html",
+            "label": "Virgin Hair Weft Wholesale"
+          },
+          {
+            "href": "hd-lace-closures-frontals-bulk.html",
+            "label": "HD Lace Closures &amp; Frontals Bulk"
+          },
+          {
+            "href": "salon-hair-extensions-supplier.html",
+            "label": "Salon &amp; Wig Store Hair Supplier"
+          },
+          {
+            "href": "single-drawn-vs-double-drawn-hair.html",
+            "label": "Single Drawn vs Double Drawn"
+          },
+          {
+            "href": "hd-lace-vs-transparent-lace.html",
+            "label": "HD Lace vs Transparent Lace"
+          },
+          {
+            "href": "wholesale-sample-and-moq-guide.html",
+            "label": "Sample &amp; Wholesale Quote Guide"
+          },
+          {
+            "href": "private-label-oem-human-hair.html",
+            "label": "Private Label &amp; OEM Human Hair"
+          },
+          {
+            "href": "human-hair-supplier-for-distributors.html",
+            "label": "Human Hair Supplier for Distributors"
+          },
+          {
+            "href": "613-bleachable-raw-remy-hair-guide.html",
+            "label": "613 Bleachable Raw Remy Hair Guide"
+          },
+          {
+            "href": "bulk-human-hair-for-wig-makers.html",
+            "label": "Bulk Human Hair for Wig Makers"
+          },
+          {
+            "href": "hair-distributors-regional-wholesalers.html",
+            "label": "Hair Distributors &amp; Regional Wholesalers"
+          },
+          {
+            "href": "beauty-supply-store-wholesale-human-hair.html",
+            "label": "Beauty Supply Store Wholesale Partner"
+          },
+          {
+            "href": "uk-europe-salon-hair-extensions-supplier.html",
+            "label": "UK &amp; EU Salon Hair Extensions Supplier"
+          },
+          {
+            "href": "613-blonde-raw-virgin-hair-wholesale.html",
+            "label": "613 Blonde Raw Virgin Hair Wholesale"
+          },
+          {
+            "href": "raw-vs-virgin-remy-human-hair.html",
+            "label": "Raw vs Virgin Remy Human Hair"
+          },
+          {
+            "href": "machine-weft-vs-hand-tied-weft.html",
+            "label": "Machine Weft vs Hand-Tied Weft"
+          },
+          {
+            "href": "genius-weft-wholesale.html",
+            "label": "Genius Weft Wholesale"
+          }
+        ],
+        "contactQuoteHref": "/quote/",
+        "copyright": "&copy;",
+        "indent": "  "
+      },
+      "relatedCount": 1
+    },
+    {
+      "file": "catalog.html",
+      "loc": "https://weftdirect.com/catalog.html",
+      "header": {
+        "nested": false,
+        "current": "catalog",
+        "quoteHref": "/quote/",
+        "assetPrefix": "",
+        "pathPrefix": ""
+      },
+      "footer": {
+        "nested": false,
+        "assetPrefix": "",
+        "pathPrefix": "",
+        "brandHtml": "\n          <p>Human Hair Wholesale Supplier for salons, hair brands and wholesale buyers.</p>\n          <p>WeftDirect is an integrated China-based human hair manufacturer and direct wholesale supplier.</p>",
+        "guides": [
+          {
+            "href": "virgin-hair-weft-wholesale.html",
+            "label": "Virgin Hair Weft Wholesale"
+          },
+          {
+            "href": "hd-lace-closures-frontals-bulk.html",
+            "label": "HD Lace Closures &amp; Frontals Bulk"
+          },
+          {
+            "href": "salon-hair-extensions-supplier.html",
+            "label": "Salon &amp; Wig Store Hair Supplier"
+          },
+          {
+            "href": "single-drawn-vs-double-drawn-hair.html",
+            "label": "Single Drawn vs Double Drawn"
+          },
+          {
+            "href": "hd-lace-vs-transparent-lace.html",
+            "label": "HD Lace vs Transparent Lace"
+          },
+          {
+            "href": "wholesale-sample-and-moq-guide.html",
+            "label": "Sample &amp; Wholesale Quote Guide"
+          },
+          {
+            "href": "private-label-oem-human-hair.html",
+            "label": "Private Label &amp; OEM Human Hair"
+          },
+          {
+            "href": "human-hair-supplier-for-distributors.html",
+            "label": "Human Hair Supplier for Distributors"
+          },
+          {
+            "href": "613-bleachable-raw-remy-hair-guide.html",
+            "label": "613 Bleachable Raw Remy Hair Guide"
+          },
+          {
+            "href": "bulk-human-hair-for-wig-makers.html",
+            "label": "Bulk Human Hair for Wig Makers"
+          },
+          {
+            "href": "hair-distributors-regional-wholesalers.html",
+            "label": "Hair Distributors &amp; Regional Wholesalers"
+          },
+          {
+            "href": "beauty-supply-store-wholesale-human-hair.html",
+            "label": "Beauty Supply Store Wholesale Partner"
+          },
+          {
+            "href": "uk-europe-salon-hair-extensions-supplier.html",
+            "label": "UK &amp; EU Salon Hair Extensions Supplier"
+          },
+          {
+            "href": "613-blonde-raw-virgin-hair-wholesale.html",
+            "label": "613 Blonde Raw Virgin Hair Wholesale"
+          },
+          {
+            "href": "genius-weft-wholesale.html",
+            "label": "Genius Weft Wholesale"
+          }
+        ],
+        "contactQuoteHref": "/quote/",
+        "copyright": "&copy;",
+        "indent": "  "
+      },
+      "relatedCount": 1
+    },
+    {
+      "file": "bundle-calculator/index.html",
+      "loc": "https://weftdirect.com/bundle-calculator/",
+      "header": {
+        "nested": true,
+        "current": "calculator",
+        "quoteHref": "/quote/?product=wefts",
+        "assetPrefix": "/",
+        "pathPrefix": "/"
+      },
+      "footer": {
+        "nested": true,
+        "assetPrefix": "/",
+        "pathPrefix": "/",
+        "brandHtml": "\n          <p>Human Hair Wholesale Supplier for salons, hair brands and wholesale buyers.</p>\n          <p>WeftDirect is an integrated China-based human hair manufacturer and direct wholesale supplier.</p>",
+        "guides": [
+          {
+            "href": "/virgin-hair-weft-wholesale.html",
+            "label": "Virgin Hair Weft Wholesale"
+          },
+          {
+            "href": "/hd-lace-closures-frontals-bulk.html",
+            "label": "HD Lace Closures &amp; Frontals Bulk"
+          },
+          {
+            "href": "/salon-hair-extensions-supplier.html",
+            "label": "Salon &amp; Wig Store Hair Supplier"
+          },
+          {
+            "href": "/single-drawn-vs-double-drawn-hair.html",
+            "label": "Single Drawn vs Double Drawn"
+          },
+          {
+            "href": "/hd-lace-vs-transparent-lace.html",
+            "label": "HD Lace vs Transparent Lace"
+          },
+          {
+            "href": "/wholesale-sample-and-moq-guide.html",
+            "label": "Sample &amp; Wholesale Quote Guide"
+          },
+          {
+            "href": "/private-label-oem-human-hair.html",
+            "label": "Private Label &amp; OEM Human Hair"
+          },
+          {
+            "href": "/human-hair-supplier-for-distributors.html",
+            "label": "Human Hair Supplier for Distributors"
+          },
+          {
+            "href": "/613-bleachable-raw-remy-hair-guide.html",
+            "label": "613 Bleachable Raw Remy Hair Guide"
+          },
+          {
+            "href": "/bulk-human-hair-for-wig-makers.html",
+            "label": "Bulk Human Hair for Wig Makers"
+          },
+          {
+            "href": "/hair-distributors-regional-wholesalers.html",
+            "label": "Hair Distributors &amp; Regional Wholesalers"
+          },
+          {
+            "href": "/beauty-supply-store-wholesale-human-hair.html",
+            "label": "Beauty Supply Store Wholesale Partner"
+          },
+          {
+            "href": "/uk-europe-salon-hair-extensions-supplier.html",
+            "label": "UK &amp; EU Salon Hair Extensions Supplier"
+          },
+          {
+            "href": "/613-blonde-raw-virgin-hair-wholesale.html",
+            "label": "613 Blonde Raw Virgin Hair Wholesale"
+          }
+        ],
+        "contactQuoteHref": "/quote/?product=wefts",
+        "copyright": "&copy;",
+        "indent": "  "
+      },
+      "relatedCount": 0
+    },
+    {
+      "file": "virgin-hair-weft-wholesale.html",
+      "loc": "https://weftdirect.com/virgin-hair-weft-wholesale.html",
+      "header": {
+        "nested": false,
+        "current": null,
+        "quoteHref": "/quote/?product=wefts",
+        "assetPrefix": "",
+        "pathPrefix": ""
+      },
+      "footer": {
+        "nested": false,
+        "assetPrefix": "",
+        "pathPrefix": "",
+        "brandHtml": "\n          <p>Human Hair Wholesale Supplier for salons, hair brands and wholesale buyers.</p>\n          <p>WeftDirect is an integrated China-based human hair manufacturer and direct wholesale supplier.</p>",
+        "guides": [
+          {
+            "href": "virgin-hair-weft-wholesale.html",
+            "label": "Virgin Hair Weft Wholesale"
+          },
+          {
+            "href": "hd-lace-closures-frontals-bulk.html",
+            "label": "HD Lace Closures &amp; Frontals Bulk"
+          },
+          {
+            "href": "salon-hair-extensions-supplier.html",
+            "label": "Salon &amp; Wig Store Hair Supplier"
+          },
+          {
+            "href": "single-drawn-vs-double-drawn-hair.html",
+            "label": "Single Drawn vs Double Drawn"
+          },
+          {
+            "href": "hd-lace-vs-transparent-lace.html",
+            "label": "HD Lace vs Transparent Lace"
+          },
+          {
+            "href": "wholesale-sample-and-moq-guide.html",
+            "label": "Sample &amp; Wholesale Quote Guide"
+          },
+          {
+            "href": "private-label-oem-human-hair.html",
+            "label": "Private Label &amp; OEM Human Hair"
+          },
+          {
+            "href": "human-hair-supplier-for-distributors.html",
+            "label": "Human Hair Supplier for Distributors"
+          },
+          {
+            "href": "613-bleachable-raw-remy-hair-guide.html",
+            "label": "613 Bleachable Raw Remy Hair Guide"
+          },
+          {
+            "href": "bulk-human-hair-for-wig-makers.html",
+            "label": "Bulk Human Hair for Wig Makers"
+          },
+          {
+            "href": "hair-distributors-regional-wholesalers.html",
+            "label": "Hair Distributors &amp; Regional Wholesalers"
+          },
+          {
+            "href": "beauty-supply-store-wholesale-human-hair.html",
+            "label": "Beauty Supply Store Wholesale Partner"
+          },
+          {
+            "href": "uk-europe-salon-hair-extensions-supplier.html",
+            "label": "UK &amp; EU Salon Hair Extensions Supplier"
+          },
+          {
+            "href": "613-blonde-raw-virgin-hair-wholesale.html",
+            "label": "613 Blonde Raw Virgin Hair Wholesale"
+          },
+          {
+            "href": "genius-weft-wholesale.html",
+            "label": "Genius Weft Wholesale"
+          }
+        ],
+        "contactQuoteHref": "/quote/?product=wefts",
+        "copyright": "&copy;",
+        "indent": "  "
+      },
+      "relatedCount": 2
+    },
+    {
+      "file": "hd-lace-closures-frontals-bulk.html",
+      "loc": "https://weftdirect.com/hd-lace-closures-frontals-bulk.html",
+      "header": {
+        "nested": false,
+        "current": null,
+        "quoteHref": "/quote/?product=lace",
+        "assetPrefix": "",
+        "pathPrefix": ""
+      },
+      "footer": {
+        "nested": false,
+        "assetPrefix": "",
+        "pathPrefix": "",
+        "brandHtml": "\n          <p>Human Hair Wholesale Supplier for salons, hair brands and wholesale buyers.</p>\n          <p>WeftDirect is an integrated China-based human hair manufacturer and direct wholesale supplier.</p>",
+        "guides": [
+          {
+            "href": "virgin-hair-weft-wholesale.html",
+            "label": "Virgin Hair Weft Wholesale"
+          },
+          {
+            "href": "hd-lace-closures-frontals-bulk.html",
+            "label": "HD Lace Closures &amp; Frontals Bulk"
+          },
+          {
+            "href": "salon-hair-extensions-supplier.html",
+            "label": "Salon &amp; Wig Store Hair Supplier"
+          },
+          {
+            "href": "single-drawn-vs-double-drawn-hair.html",
+            "label": "Single Drawn vs Double Drawn"
+          },
+          {
+            "href": "hd-lace-vs-transparent-lace.html",
+            "label": "HD Lace vs Transparent Lace"
+          },
+          {
+            "href": "wholesale-sample-and-moq-guide.html",
+            "label": "Sample &amp; Wholesale Quote Guide"
+          },
+          {
+            "href": "private-label-oem-human-hair.html",
+            "label": "Private Label &amp; OEM Human Hair"
+          },
+          {
+            "href": "human-hair-supplier-for-distributors.html",
+            "label": "Human Hair Supplier for Distributors"
+          },
+          {
+            "href": "613-bleachable-raw-remy-hair-guide.html",
+            "label": "613 Bleachable Raw Remy Hair Guide"
+          },
+          {
+            "href": "bulk-human-hair-for-wig-makers.html",
+            "label": "Bulk Human Hair for Wig Makers"
+          },
+          {
+            "href": "hair-distributors-regional-wholesalers.html",
+            "label": "Hair Distributors &amp; Regional Wholesalers"
+          },
+          {
+            "href": "beauty-supply-store-wholesale-human-hair.html",
+            "label": "Beauty Supply Store Wholesale Partner"
+          },
+          {
+            "href": "uk-europe-salon-hair-extensions-supplier.html",
+            "label": "UK &amp; EU Salon Hair Extensions Supplier"
+          },
+          {
+            "href": "613-blonde-raw-virgin-hair-wholesale.html",
+            "label": "613 Blonde Raw Virgin Hair Wholesale"
+          }
+        ],
+        "contactQuoteHref": "/quote/?product=lace",
+        "copyright": "&copy;",
+        "indent": "  "
+      },
+      "relatedCount": 2
+    },
+    {
+      "file": "salon-hair-extensions-supplier.html",
+      "loc": "https://weftdirect.com/salon-hair-extensions-supplier.html",
+      "header": {
+        "nested": false,
+        "current": null,
+        "quoteHref": "/quote/",
+        "assetPrefix": "",
+        "pathPrefix": ""
+      },
+      "footer": {
+        "nested": false,
+        "assetPrefix": "",
+        "pathPrefix": "",
+        "brandHtml": "\n          <p>Human Hair Wholesale Supplier for salons, hair brands and wholesale buyers.</p>\n          <p>WeftDirect is an integrated China-based human hair manufacturer and direct wholesale supplier.</p>",
+        "guides": [
+          {
+            "href": "virgin-hair-weft-wholesale.html",
+            "label": "Virgin Hair Weft Wholesale"
+          },
+          {
+            "href": "hd-lace-closures-frontals-bulk.html",
+            "label": "HD Lace Closures &amp; Frontals Bulk"
+          },
+          {
+            "href": "salon-hair-extensions-supplier.html",
+            "label": "Salon &amp; Wig Store Hair Supplier"
+          },
+          {
+            "href": "single-drawn-vs-double-drawn-hair.html",
+            "label": "Single Drawn vs Double Drawn"
+          },
+          {
+            "href": "hd-lace-vs-transparent-lace.html",
+            "label": "HD Lace vs Transparent Lace"
+          },
+          {
+            "href": "wholesale-sample-and-moq-guide.html",
+            "label": "Sample &amp; Wholesale Quote Guide"
+          },
+          {
+            "href": "private-label-oem-human-hair.html",
+            "label": "Private Label &amp; OEM Human Hair"
+          },
+          {
+            "href": "human-hair-supplier-for-distributors.html",
+            "label": "Human Hair Supplier for Distributors"
+          },
+          {
+            "href": "613-bleachable-raw-remy-hair-guide.html",
+            "label": "613 Bleachable Raw Remy Hair Guide"
+          },
+          {
+            "href": "bulk-human-hair-for-wig-makers.html",
+            "label": "Bulk Human Hair for Wig Makers"
+          },
+          {
+            "href": "hair-distributors-regional-wholesalers.html",
+            "label": "Hair Distributors &amp; Regional Wholesalers"
+          },
+          {
+            "href": "beauty-supply-store-wholesale-human-hair.html",
+            "label": "Beauty Supply Store Wholesale Partner"
+          },
+          {
+            "href": "uk-europe-salon-hair-extensions-supplier.html",
+            "label": "UK &amp; EU Salon Hair Extensions Supplier"
+          },
+          {
+            "href": "613-blonde-raw-virgin-hair-wholesale.html",
+            "label": "613 Blonde Raw Virgin Hair Wholesale"
+          }
+        ],
+        "contactQuoteHref": "/quote/",
+        "copyright": "&copy;",
+        "indent": "  "
+      },
+      "relatedCount": 2
+    },
+    {
+      "file": "single-drawn-vs-double-drawn-hair.html",
+      "loc": "https://weftdirect.com/single-drawn-vs-double-drawn-hair.html",
+      "header": {
+        "nested": false,
+        "current": null,
+        "quoteHref": "/quote/?product=wefts",
+        "assetPrefix": "",
+        "pathPrefix": ""
+      },
+      "footer": {
+        "nested": false,
+        "assetPrefix": "",
+        "pathPrefix": "",
+        "brandHtml": "\n          <p>Human Hair Wholesale Supplier for salons, hair brands and wholesale buyers.</p>\n          <p>WeftDirect is an integrated China-based human hair manufacturer and direct wholesale supplier.</p>",
+        "guides": [
+          {
+            "href": "virgin-hair-weft-wholesale.html",
+            "label": "Virgin Hair Weft Wholesale"
+          },
+          {
+            "href": "hd-lace-closures-frontals-bulk.html",
+            "label": "HD Lace Closures &amp; Frontals Bulk"
+          },
+          {
+            "href": "salon-hair-extensions-supplier.html",
+            "label": "Salon &amp; Wig Store Hair Supplier"
+          },
+          {
+            "href": "single-drawn-vs-double-drawn-hair.html",
+            "label": "Single Drawn vs Double Drawn"
+          },
+          {
+            "href": "hd-lace-vs-transparent-lace.html",
+            "label": "HD Lace vs Transparent Lace"
+          },
+          {
+            "href": "wholesale-sample-and-moq-guide.html",
+            "label": "Sample &amp; Wholesale Quote Guide"
+          },
+          {
+            "href": "private-label-oem-human-hair.html",
+            "label": "Private Label &amp; OEM Human Hair"
+          },
+          {
+            "href": "human-hair-supplier-for-distributors.html",
+            "label": "Human Hair Supplier for Distributors"
+          },
+          {
+            "href": "613-bleachable-raw-remy-hair-guide.html",
+            "label": "613 Bleachable Raw Remy Hair Guide"
+          },
+          {
+            "href": "bulk-human-hair-for-wig-makers.html",
+            "label": "Bulk Human Hair for Wig Makers"
+          },
+          {
+            "href": "hair-distributors-regional-wholesalers.html",
+            "label": "Hair Distributors &amp; Regional Wholesalers"
+          },
+          {
+            "href": "beauty-supply-store-wholesale-human-hair.html",
+            "label": "Beauty Supply Store Wholesale Partner"
+          },
+          {
+            "href": "uk-europe-salon-hair-extensions-supplier.html",
+            "label": "UK &amp; EU Salon Hair Extensions Supplier"
+          },
+          {
+            "href": "613-blonde-raw-virgin-hair-wholesale.html",
+            "label": "613 Blonde Raw Virgin Hair Wholesale"
+          }
+        ],
+        "contactQuoteHref": "/quote/?product=wefts",
+        "copyright": "&amp;copy;",
+        "indent": "  "
+      },
+      "relatedCount": 1
+    },
+    {
+      "file": "hd-lace-vs-transparent-lace.html",
+      "loc": "https://weftdirect.com/hd-lace-vs-transparent-lace.html",
+      "header": {
+        "nested": false,
+        "current": null,
+        "quoteHref": "/quote/?product=lace",
+        "assetPrefix": "",
+        "pathPrefix": ""
+      },
+      "footer": {
+        "nested": false,
+        "assetPrefix": "",
+        "pathPrefix": "",
+        "brandHtml": "\n          <p>Human Hair Wholesale Supplier for salons, hair brands and wholesale buyers.</p>\n          <p>WeftDirect is an integrated China-based human hair manufacturer and direct wholesale supplier.</p>",
+        "guides": [
+          {
+            "href": "virgin-hair-weft-wholesale.html",
+            "label": "Virgin Hair Weft Wholesale"
+          },
+          {
+            "href": "hd-lace-closures-frontals-bulk.html",
+            "label": "HD Lace Closures &amp; Frontals Bulk"
+          },
+          {
+            "href": "salon-hair-extensions-supplier.html",
+            "label": "Salon &amp; Wig Store Hair Supplier"
+          },
+          {
+            "href": "single-drawn-vs-double-drawn-hair.html",
+            "label": "Single Drawn vs Double Drawn"
+          },
+          {
+            "href": "hd-lace-vs-transparent-lace.html",
+            "label": "HD Lace vs Transparent Lace"
+          },
+          {
+            "href": "wholesale-sample-and-moq-guide.html",
+            "label": "Sample &amp; Wholesale Quote Guide"
+          },
+          {
+            "href": "private-label-oem-human-hair.html",
+            "label": "Private Label &amp; OEM Human Hair"
+          },
+          {
+            "href": "human-hair-supplier-for-distributors.html",
+            "label": "Human Hair Supplier for Distributors"
+          },
+          {
+            "href": "613-bleachable-raw-remy-hair-guide.html",
+            "label": "613 Bleachable Raw Remy Hair Guide"
+          },
+          {
+            "href": "bulk-human-hair-for-wig-makers.html",
+            "label": "Bulk Human Hair for Wig Makers"
+          },
+          {
+            "href": "hair-distributors-regional-wholesalers.html",
+            "label": "Hair Distributors &amp; Regional Wholesalers"
+          },
+          {
+            "href": "beauty-supply-store-wholesale-human-hair.html",
+            "label": "Beauty Supply Store Wholesale Partner"
+          },
+          {
+            "href": "uk-europe-salon-hair-extensions-supplier.html",
+            "label": "UK &amp; EU Salon Hair Extensions Supplier"
+          },
+          {
+            "href": "613-blonde-raw-virgin-hair-wholesale.html",
+            "label": "613 Blonde Raw Virgin Hair Wholesale"
+          }
+        ],
+        "contactQuoteHref": "/quote/?product=lace",
+        "copyright": "&amp;copy;",
+        "indent": "  "
+      },
+      "relatedCount": 1
+    },
+    {
+      "file": "wholesale-sample-and-moq-guide.html",
+      "loc": "https://weftdirect.com/wholesale-sample-and-moq-guide.html",
+      "header": {
+        "nested": false,
+        "current": null,
+        "quoteHref": "/quote/",
+        "assetPrefix": "",
+        "pathPrefix": ""
+      },
+      "footer": {
+        "nested": false,
+        "assetPrefix": "",
+        "pathPrefix": "",
+        "brandHtml": "\n          <p>Human Hair Wholesale Supplier for salons, hair brands and wholesale buyers.</p>\n          <p>WeftDirect is an integrated China-based human hair manufacturer and direct wholesale supplier.</p>",
+        "guides": [
+          {
+            "href": "virgin-hair-weft-wholesale.html",
+            "label": "Virgin Hair Weft Wholesale"
+          },
+          {
+            "href": "hd-lace-closures-frontals-bulk.html",
+            "label": "HD Lace Closures &amp; Frontals Bulk"
+          },
+          {
+            "href": "salon-hair-extensions-supplier.html",
+            "label": "Salon &amp; Wig Store Hair Supplier"
+          },
+          {
+            "href": "single-drawn-vs-double-drawn-hair.html",
+            "label": "Single Drawn vs Double Drawn"
+          },
+          {
+            "href": "hd-lace-vs-transparent-lace.html",
+            "label": "HD Lace vs Transparent Lace"
+          },
+          {
+            "href": "wholesale-sample-and-moq-guide.html",
+            "label": "Sample &amp; Wholesale Quote Guide"
+          },
+          {
+            "href": "private-label-oem-human-hair.html",
+            "label": "Private Label &amp; OEM Human Hair"
+          },
+          {
+            "href": "human-hair-supplier-for-distributors.html",
+            "label": "Human Hair Supplier for Distributors"
+          },
+          {
+            "href": "613-bleachable-raw-remy-hair-guide.html",
+            "label": "613 Bleachable Raw Remy Hair Guide"
+          },
+          {
+            "href": "bulk-human-hair-for-wig-makers.html",
+            "label": "Bulk Human Hair for Wig Makers"
+          },
+          {
+            "href": "hair-distributors-regional-wholesalers.html",
+            "label": "Hair Distributors &amp; Regional Wholesalers"
+          },
+          {
+            "href": "beauty-supply-store-wholesale-human-hair.html",
+            "label": "Beauty Supply Store Wholesale Partner"
+          },
+          {
+            "href": "uk-europe-salon-hair-extensions-supplier.html",
+            "label": "UK &amp; EU Salon Hair Extensions Supplier"
+          },
+          {
+            "href": "613-blonde-raw-virgin-hair-wholesale.html",
+            "label": "613 Blonde Raw Virgin Hair Wholesale"
+          }
+        ],
+        "contactQuoteHref": "/quote/",
+        "copyright": "&amp;copy;",
+        "indent": "  "
+      },
+      "relatedCount": 1
+    },
+    {
+      "file": "quality-policy.html",
+      "loc": "https://weftdirect.com/quality-policy.html",
+      "header": {
+        "nested": false,
+        "current": "quality",
+        "quoteHref": "/quote/",
+        "assetPrefix": "",
+        "pathPrefix": ""
+      },
+      "footer": {
+        "nested": false,
+        "assetPrefix": "",
+        "pathPrefix": "",
+        "brandHtml": "\n          <p>Human Hair Wholesale Supplier for salons, hair brands and wholesale buyers.</p>\n          <p>WeftDirect is an integrated China-based human hair manufacturer and direct wholesale supplier.</p>",
+        "guides": [
+          {
+            "href": "virgin-hair-weft-wholesale.html",
+            "label": "Virgin Hair Weft Wholesale"
+          },
+          {
+            "href": "hd-lace-closures-frontals-bulk.html",
+            "label": "HD Lace Closures &amp; Frontals Bulk"
+          },
+          {
+            "href": "salon-hair-extensions-supplier.html",
+            "label": "Salon &amp; Wig Store Hair Supplier"
+          },
+          {
+            "href": "single-drawn-vs-double-drawn-hair.html",
+            "label": "Single Drawn vs Double Drawn"
+          },
+          {
+            "href": "hd-lace-vs-transparent-lace.html",
+            "label": "HD Lace vs Transparent Lace"
+          },
+          {
+            "href": "wholesale-sample-and-moq-guide.html",
+            "label": "Sample &amp; Wholesale Quote Guide"
+          },
+          {
+            "href": "private-label-oem-human-hair.html",
+            "label": "Private Label &amp; OEM Human Hair"
+          },
+          {
+            "href": "human-hair-supplier-for-distributors.html",
+            "label": "Human Hair Supplier for Distributors"
+          },
+          {
+            "href": "613-bleachable-raw-remy-hair-guide.html",
+            "label": "613 Bleachable Raw Remy Hair Guide"
+          },
+          {
+            "href": "bulk-human-hair-for-wig-makers.html",
+            "label": "Bulk Human Hair for Wig Makers"
+          },
+          {
+            "href": "hair-distributors-regional-wholesalers.html",
+            "label": "Hair Distributors &amp; Regional Wholesalers"
+          },
+          {
+            "href": "beauty-supply-store-wholesale-human-hair.html",
+            "label": "Beauty Supply Store Wholesale Partner"
+          },
+          {
+            "href": "uk-europe-salon-hair-extensions-supplier.html",
+            "label": "UK &amp; EU Salon Hair Extensions Supplier"
+          },
+          {
+            "href": "613-blonde-raw-virgin-hair-wholesale.html",
+            "label": "613 Blonde Raw Virgin Hair Wholesale"
+          }
+        ],
+        "contactQuoteHref": "/quote/",
+        "copyright": "&copy;",
+        "indent": "  "
+      },
+      "relatedCount": 0
+    },
+    {
+      "file": "contact.html",
+      "loc": "https://weftdirect.com/contact.html",
+      "header": {
+        "nested": false,
+        "current": "contact",
+        "quoteHref": "/quote/",
+        "assetPrefix": "",
+        "pathPrefix": ""
+      },
+      "footer": {
+        "nested": false,
+        "assetPrefix": "",
+        "pathPrefix": "",
+        "brandHtml": "\n          <p>Human Hair Wholesale Supplier for salons, hair brands and wholesale buyers.</p>\n          <p>WeftDirect is an integrated China-based human hair manufacturer and direct wholesale supplier.</p>",
+        "guides": [
+          {
+            "href": "virgin-hair-weft-wholesale.html",
+            "label": "Virgin Hair Weft Wholesale"
+          },
+          {
+            "href": "hd-lace-closures-frontals-bulk.html",
+            "label": "HD Lace Closures &amp; Frontals Bulk"
+          },
+          {
+            "href": "salon-hair-extensions-supplier.html",
+            "label": "Salon &amp; Wig Store Hair Supplier"
+          },
+          {
+            "href": "single-drawn-vs-double-drawn-hair.html",
+            "label": "Single Drawn vs Double Drawn"
+          },
+          {
+            "href": "hd-lace-vs-transparent-lace.html",
+            "label": "HD Lace vs Transparent Lace"
+          },
+          {
+            "href": "wholesale-sample-and-moq-guide.html",
+            "label": "Sample &amp; Wholesale Quote Guide"
+          },
+          {
+            "href": "private-label-oem-human-hair.html",
+            "label": "Private Label &amp; OEM Human Hair"
+          },
+          {
+            "href": "human-hair-supplier-for-distributors.html",
+            "label": "Human Hair Supplier for Distributors"
+          },
+          {
+            "href": "613-bleachable-raw-remy-hair-guide.html",
+            "label": "613 Bleachable Raw Remy Hair Guide"
+          },
+          {
+            "href": "bulk-human-hair-for-wig-makers.html",
+            "label": "Bulk Human Hair for Wig Makers"
+          },
+          {
+            "href": "hair-distributors-regional-wholesalers.html",
+            "label": "Hair Distributors &amp; Regional Wholesalers"
+          },
+          {
+            "href": "beauty-supply-store-wholesale-human-hair.html",
+            "label": "Beauty Supply Store Wholesale Partner"
+          },
+          {
+            "href": "uk-europe-salon-hair-extensions-supplier.html",
+            "label": "UK &amp; EU Salon Hair Extensions Supplier"
+          },
+          {
+            "href": "613-blonde-raw-virgin-hair-wholesale.html",
+            "label": "613 Blonde Raw Virgin Hair Wholesale"
+          }
+        ],
+        "contactQuoteHref": "/quote/",
+        "copyright": "&copy;",
+        "indent": "  "
+      },
+      "relatedCount": 0
+    },
+    {
+      "file": "quote/index.html",
+      "loc": "https://weftdirect.com/quote/",
+      "header": {
+        "nested": true,
+        "current": "quote",
+        "quoteHref": "/quote/",
+        "assetPrefix": "/",
+        "pathPrefix": "/"
+      },
+      "footer": {
+        "nested": true,
+        "assetPrefix": "/",
+        "pathPrefix": "/",
+        "brandHtml": "\n          <p>Integrated China-based human hair manufacturer and direct wholesale supplier for overseas salons, wig stores, independent brands and wholesalers.</p>",
+        "guides": [
+          {
+            "href": "/virgin-hair-weft-wholesale.html",
+            "label": "Virgin Hair Weft Wholesale"
+          },
+          {
+            "href": "/hd-lace-closures-frontals-bulk.html",
+            "label": "HD Lace Closures &amp; Frontals Bulk"
+          },
+          {
+            "href": "/salon-hair-extensions-supplier.html",
+            "label": "Salon &amp; Wig Store Hair Supplier"
+          },
+          {
+            "href": "/single-drawn-vs-double-drawn-hair.html",
+            "label": "Single Drawn vs Double Drawn"
+          },
+          {
+            "href": "/hd-lace-vs-transparent-lace.html",
+            "label": "HD Lace vs Transparent Lace"
+          },
+          {
+            "href": "/wholesale-sample-and-moq-guide.html",
+            "label": "Sample &amp; Wholesale Quote Guide"
+          },
+          {
+            "href": "/private-label-oem-human-hair.html",
+            "label": "Private Label &amp; OEM Human Hair"
+          },
+          {
+            "href": "/human-hair-supplier-for-distributors.html",
+            "label": "Human Hair Supplier for Distributors"
+          },
+          {
+            "href": "/613-bleachable-raw-remy-hair-guide.html",
+            "label": "613 Bleachable Raw Remy Hair Guide"
+          },
+          {
+            "href": "/bulk-human-hair-for-wig-makers.html",
+            "label": "Bulk Human Hair for Wig Makers"
+          },
+          {
+            "href": "/hair-distributors-regional-wholesalers.html",
+            "label": "Hair Distributors &amp; Regional Wholesalers"
+          },
+          {
+            "href": "/beauty-supply-store-wholesale-human-hair.html",
+            "label": "Beauty Supply Store Wholesale Partner"
+          },
+          {
+            "href": "/uk-europe-salon-hair-extensions-supplier.html",
+            "label": "UK &amp; EU Salon Hair Extensions Supplier"
+          },
+          {
+            "href": "/613-blonde-raw-virgin-hair-wholesale.html",
+            "label": "613 Blonde Raw Virgin Hair Wholesale"
+          }
+        ],
+        "contactQuoteHref": "/quote/",
+        "copyright": "&copy;",
+        "indent": "  "
+      },
+      "relatedCount": 0
+    },
+    {
+      "file": "private-label-oem-human-hair.html",
+      "loc": "https://weftdirect.com/private-label-oem-human-hair.html",
+      "header": {
+        "nested": false,
+        "current": null,
+        "quoteHref": "/quote/?product=private",
+        "assetPrefix": "",
+        "pathPrefix": ""
+      },
+      "footer": {
+        "nested": false,
+        "assetPrefix": "",
+        "pathPrefix": "",
+        "brandHtml": "\n          <p>Human Hair Wholesale Supplier for salons, hair brands and wholesale buyers.</p>\n          <p>WeftDirect is an integrated China-based human hair manufacturer and direct wholesale supplier.</p>",
+        "guides": [
+          {
+            "href": "virgin-hair-weft-wholesale.html",
+            "label": "Virgin Hair Weft Wholesale"
+          },
+          {
+            "href": "hd-lace-closures-frontals-bulk.html",
+            "label": "HD Lace Closures &amp; Frontals Bulk"
+          },
+          {
+            "href": "salon-hair-extensions-supplier.html",
+            "label": "Salon &amp; Wig Store Hair Supplier"
+          },
+          {
+            "href": "single-drawn-vs-double-drawn-hair.html",
+            "label": "Single Drawn vs Double Drawn"
+          },
+          {
+            "href": "hd-lace-vs-transparent-lace.html",
+            "label": "HD Lace vs Transparent Lace"
+          },
+          {
+            "href": "wholesale-sample-and-moq-guide.html",
+            "label": "Sample &amp; Wholesale Quote Guide"
+          },
+          {
+            "href": "private-label-oem-human-hair.html",
+            "label": "Private Label &amp; OEM Human Hair"
+          },
+          {
+            "href": "human-hair-supplier-for-distributors.html",
+            "label": "Human Hair Supplier for Distributors"
+          },
+          {
+            "href": "613-bleachable-raw-remy-hair-guide.html",
+            "label": "613 Bleachable Raw Remy Hair Guide"
+          },
+          {
+            "href": "bulk-human-hair-for-wig-makers.html",
+            "label": "Bulk Human Hair for Wig Makers"
+          },
+          {
+            "href": "hair-distributors-regional-wholesalers.html",
+            "label": "Hair Distributors &amp; Regional Wholesalers"
+          },
+          {
+            "href": "beauty-supply-store-wholesale-human-hair.html",
+            "label": "Beauty Supply Store Wholesale Partner"
+          },
+          {
+            "href": "uk-europe-salon-hair-extensions-supplier.html",
+            "label": "UK &amp; EU Salon Hair Extensions Supplier"
+          },
+          {
+            "href": "613-blonde-raw-virgin-hair-wholesale.html",
+            "label": "613 Blonde Raw Virgin Hair Wholesale"
+          }
+        ],
+        "contactQuoteHref": "/quote/?product=private",
+        "copyright": "&amp;copy;",
+        "indent": "  "
+      },
+      "relatedCount": 1
+    },
+    {
+      "file": "human-hair-supplier-for-distributors.html",
+      "loc": "https://weftdirect.com/human-hair-supplier-for-distributors.html",
+      "header": {
+        "nested": false,
+        "current": null,
+        "quoteHref": "/quote/",
+        "assetPrefix": "",
+        "pathPrefix": ""
+      },
+      "footer": {
+        "nested": false,
+        "assetPrefix": "",
+        "pathPrefix": "",
+        "brandHtml": "\n          <p>Human Hair Wholesale Supplier for salons, hair brands and wholesale buyers.</p>\n          <p>WeftDirect is an integrated China-based human hair manufacturer and direct wholesale supplier.</p>",
+        "guides": [
+          {
+            "href": "virgin-hair-weft-wholesale.html",
+            "label": "Virgin Hair Weft Wholesale"
+          },
+          {
+            "href": "hd-lace-closures-frontals-bulk.html",
+            "label": "HD Lace Closures &amp; Frontals Bulk"
+          },
+          {
+            "href": "salon-hair-extensions-supplier.html",
+            "label": "Salon &amp; Wig Store Hair Supplier"
+          },
+          {
+            "href": "single-drawn-vs-double-drawn-hair.html",
+            "label": "Single Drawn vs Double Drawn"
+          },
+          {
+            "href": "hd-lace-vs-transparent-lace.html",
+            "label": "HD Lace vs Transparent Lace"
+          },
+          {
+            "href": "wholesale-sample-and-moq-guide.html",
+            "label": "Sample &amp; Wholesale Quote Guide"
+          },
+          {
+            "href": "private-label-oem-human-hair.html",
+            "label": "Private Label &amp; OEM Human Hair"
+          },
+          {
+            "href": "human-hair-supplier-for-distributors.html",
+            "label": "Human Hair Supplier for Distributors"
+          },
+          {
+            "href": "613-bleachable-raw-remy-hair-guide.html",
+            "label": "613 Bleachable Raw Remy Hair Guide"
+          },
+          {
+            "href": "bulk-human-hair-for-wig-makers.html",
+            "label": "Bulk Human Hair for Wig Makers"
+          },
+          {
+            "href": "hair-distributors-regional-wholesalers.html",
+            "label": "Hair Distributors &amp; Regional Wholesalers"
+          },
+          {
+            "href": "beauty-supply-store-wholesale-human-hair.html",
+            "label": "Beauty Supply Store Wholesale Partner"
+          },
+          {
+            "href": "uk-europe-salon-hair-extensions-supplier.html",
+            "label": "UK &amp; EU Salon Hair Extensions Supplier"
+          },
+          {
+            "href": "613-blonde-raw-virgin-hair-wholesale.html",
+            "label": "613 Blonde Raw Virgin Hair Wholesale"
+          }
+        ],
+        "contactQuoteHref": "/quote/",
+        "copyright": "&amp;copy;",
+        "indent": "  "
+      },
+      "relatedCount": 1
+    },
+    {
+      "file": "613-bleachable-raw-remy-hair-guide.html",
+      "loc": "https://weftdirect.com/613-bleachable-raw-remy-hair-guide.html",
+      "header": {
+        "nested": false,
+        "current": null,
+        "quoteHref": "/quote/?product=wefts",
+        "assetPrefix": "",
+        "pathPrefix": ""
+      },
+      "footer": {
+        "nested": false,
+        "assetPrefix": "",
+        "pathPrefix": "",
+        "brandHtml": "\n          <p>Human Hair Wholesale Supplier for salons, hair brands and wholesale buyers.</p>\n          <p>WeftDirect is an integrated China-based human hair manufacturer and direct wholesale supplier.</p>",
+        "guides": [
+          {
+            "href": "virgin-hair-weft-wholesale.html",
+            "label": "Virgin Hair Weft Wholesale"
+          },
+          {
+            "href": "hd-lace-closures-frontals-bulk.html",
+            "label": "HD Lace Closures &amp; Frontals Bulk"
+          },
+          {
+            "href": "salon-hair-extensions-supplier.html",
+            "label": "Salon &amp; Wig Store Hair Supplier"
+          },
+          {
+            "href": "single-drawn-vs-double-drawn-hair.html",
+            "label": "Single Drawn vs Double Drawn"
+          },
+          {
+            "href": "hd-lace-vs-transparent-lace.html",
+            "label": "HD Lace vs Transparent Lace"
+          },
+          {
+            "href": "wholesale-sample-and-moq-guide.html",
+            "label": "Sample &amp; Wholesale Quote Guide"
+          },
+          {
+            "href": "private-label-oem-human-hair.html",
+            "label": "Private Label &amp; OEM Human Hair"
+          },
+          {
+            "href": "human-hair-supplier-for-distributors.html",
+            "label": "Human Hair Supplier for Distributors"
+          },
+          {
+            "href": "613-bleachable-raw-remy-hair-guide.html",
+            "label": "613 Bleachable Raw Remy Hair Guide"
+          },
+          {
+            "href": "bulk-human-hair-for-wig-makers.html",
+            "label": "Bulk Human Hair for Wig Makers"
+          },
+          {
+            "href": "hair-distributors-regional-wholesalers.html",
+            "label": "Hair Distributors &amp; Regional Wholesalers"
+          },
+          {
+            "href": "beauty-supply-store-wholesale-human-hair.html",
+            "label": "Beauty Supply Store Wholesale Partner"
+          },
+          {
+            "href": "uk-europe-salon-hair-extensions-supplier.html",
+            "label": "UK &amp; EU Salon Hair Extensions Supplier"
+          },
+          {
+            "href": "613-blonde-raw-virgin-hair-wholesale.html",
+            "label": "613 Blonde Raw Virgin Hair Wholesale"
+          }
+        ],
+        "contactQuoteHref": "/quote/?product=wefts",
+        "copyright": "&amp;copy;",
+        "indent": ""
+      },
+      "relatedCount": 1
+    },
+    {
+      "file": "bulk-human-hair-for-wig-makers.html",
+      "loc": "https://weftdirect.com/bulk-human-hair-for-wig-makers.html",
+      "header": {
+        "nested": false,
+        "current": null,
+        "quoteHref": "/quote/?product=other",
+        "assetPrefix": "",
+        "pathPrefix": ""
+      },
+      "footer": {
+        "nested": false,
+        "assetPrefix": "",
+        "pathPrefix": "",
+        "brandHtml": "\n          <p>Human Hair Wholesale Supplier for salons, hair brands and wholesale buyers.</p>\n          <p>WeftDirect is an integrated China-based human hair manufacturer and direct wholesale supplier.</p>",
+        "guides": [
+          {
+            "href": "virgin-hair-weft-wholesale.html",
+            "label": "Virgin Hair Weft Wholesale"
+          },
+          {
+            "href": "hd-lace-closures-frontals-bulk.html",
+            "label": "HD Lace Closures &amp; Frontals Bulk"
+          },
+          {
+            "href": "salon-hair-extensions-supplier.html",
+            "label": "Salon &amp; Wig Store Hair Supplier"
+          },
+          {
+            "href": "single-drawn-vs-double-drawn-hair.html",
+            "label": "Single Drawn vs Double Drawn"
+          },
+          {
+            "href": "hd-lace-vs-transparent-lace.html",
+            "label": "HD Lace vs Transparent Lace"
+          },
+          {
+            "href": "wholesale-sample-and-moq-guide.html",
+            "label": "Sample &amp; Wholesale Quote Guide"
+          },
+          {
+            "href": "private-label-oem-human-hair.html",
+            "label": "Private Label &amp; OEM Human Hair"
+          },
+          {
+            "href": "human-hair-supplier-for-distributors.html",
+            "label": "Human Hair Supplier for Distributors"
+          },
+          {
+            "href": "613-bleachable-raw-remy-hair-guide.html",
+            "label": "613 Bleachable Raw Remy Hair Guide"
+          },
+          {
+            "href": "bulk-human-hair-for-wig-makers.html",
+            "label": "Bulk Human Hair for Wig Makers"
+          },
+          {
+            "href": "hair-distributors-regional-wholesalers.html",
+            "label": "Hair Distributors &amp; Regional Wholesalers"
+          },
+          {
+            "href": "beauty-supply-store-wholesale-human-hair.html",
+            "label": "Beauty Supply Store Wholesale Partner"
+          },
+          {
+            "href": "uk-europe-salon-hair-extensions-supplier.html",
+            "label": "UK &amp; EU Salon Hair Extensions Supplier"
+          },
+          {
+            "href": "613-blonde-raw-virgin-hair-wholesale.html",
+            "label": "613 Blonde Raw Virgin Hair Wholesale"
+          }
+        ],
+        "contactQuoteHref": "/quote/?product=other",
+        "copyright": "&amp;copy;",
+        "indent": ""
+      },
+      "relatedCount": 1
+    },
+    {
+      "file": "hair-distributors-regional-wholesalers.html",
+      "loc": "https://weftdirect.com/hair-distributors-regional-wholesalers.html",
+      "header": {
+        "nested": false,
+        "current": null,
+        "quoteHref": "/quote/",
+        "assetPrefix": "",
+        "pathPrefix": ""
+      },
+      "footer": {
+        "nested": false,
+        "assetPrefix": "",
+        "pathPrefix": "",
+        "brandHtml": "\n          <p>Human Hair Wholesale Supplier for salons, hair brands and wholesale buyers.</p>\n          <p>WeftDirect is an integrated China-based human hair manufacturer and direct wholesale supplier.</p>",
+        "guides": [
+          {
+            "href": "virgin-hair-weft-wholesale.html",
+            "label": "Virgin Hair Weft Wholesale"
+          },
+          {
+            "href": "hd-lace-closures-frontals-bulk.html",
+            "label": "HD Lace Closures &amp; Frontals Bulk"
+          },
+          {
+            "href": "salon-hair-extensions-supplier.html",
+            "label": "Salon &amp; Wig Store Hair Supplier"
+          },
+          {
+            "href": "single-drawn-vs-double-drawn-hair.html",
+            "label": "Single Drawn vs Double Drawn"
+          },
+          {
+            "href": "hd-lace-vs-transparent-lace.html",
+            "label": "HD Lace vs Transparent Lace"
+          },
+          {
+            "href": "wholesale-sample-and-moq-guide.html",
+            "label": "Sample &amp; Wholesale Quote Guide"
+          },
+          {
+            "href": "private-label-oem-human-hair.html",
+            "label": "Private Label &amp; OEM Human Hair"
+          },
+          {
+            "href": "human-hair-supplier-for-distributors.html",
+            "label": "Human Hair Supplier for Distributors"
+          },
+          {
+            "href": "613-bleachable-raw-remy-hair-guide.html",
+            "label": "613 Bleachable Raw Remy Hair Guide"
+          },
+          {
+            "href": "bulk-human-hair-for-wig-makers.html",
+            "label": "Bulk Human Hair for Wig Makers"
+          },
+          {
+            "href": "hair-distributors-regional-wholesalers.html",
+            "label": "Hair Distributors &amp; Regional Wholesalers"
+          },
+          {
+            "href": "beauty-supply-store-wholesale-human-hair.html",
+            "label": "Beauty Supply Store Wholesale Partner"
+          },
+          {
+            "href": "uk-europe-salon-hair-extensions-supplier.html",
+            "label": "UK &amp; EU Salon Hair Extensions Supplier"
+          },
+          {
+            "href": "613-blonde-raw-virgin-hair-wholesale.html",
+            "label": "613 Blonde Raw Virgin Hair Wholesale"
+          }
+        ],
+        "contactQuoteHref": "/quote/",
+        "copyright": "&amp;copy;",
+        "indent": "  "
+      },
+      "relatedCount": 1
+    },
+    {
+      "file": "beauty-supply-store-wholesale-human-hair.html",
+      "loc": "https://weftdirect.com/beauty-supply-store-wholesale-human-hair.html",
+      "header": {
+        "nested": false,
+        "current": null,
+        "quoteHref": "/quote/",
+        "assetPrefix": "",
+        "pathPrefix": ""
+      },
+      "footer": {
+        "nested": false,
+        "assetPrefix": "",
+        "pathPrefix": "",
+        "brandHtml": "\n          <p>Human Hair Wholesale Supplier for salons, hair brands and wholesale buyers.</p>\n          <p>WeftDirect is an integrated China-based human hair manufacturer and direct wholesale supplier.</p>",
+        "guides": [
+          {
+            "href": "virgin-hair-weft-wholesale.html",
+            "label": "Virgin Hair Weft Wholesale"
+          },
+          {
+            "href": "hd-lace-closures-frontals-bulk.html",
+            "label": "HD Lace Closures &amp; Frontals Bulk"
+          },
+          {
+            "href": "salon-hair-extensions-supplier.html",
+            "label": "Salon &amp; Wig Store Hair Supplier"
+          },
+          {
+            "href": "single-drawn-vs-double-drawn-hair.html",
+            "label": "Single Drawn vs Double Drawn"
+          },
+          {
+            "href": "hd-lace-vs-transparent-lace.html",
+            "label": "HD Lace vs Transparent Lace"
+          },
+          {
+            "href": "wholesale-sample-and-moq-guide.html",
+            "label": "Sample &amp; Wholesale Quote Guide"
+          },
+          {
+            "href": "private-label-oem-human-hair.html",
+            "label": "Private Label &amp; OEM Human Hair"
+          },
+          {
+            "href": "human-hair-supplier-for-distributors.html",
+            "label": "Human Hair Supplier for Distributors"
+          },
+          {
+            "href": "613-bleachable-raw-remy-hair-guide.html",
+            "label": "613 Bleachable Raw Remy Hair Guide"
+          },
+          {
+            "href": "bulk-human-hair-for-wig-makers.html",
+            "label": "Bulk Human Hair for Wig Makers"
+          },
+          {
+            "href": "hair-distributors-regional-wholesalers.html",
+            "label": "Hair Distributors &amp; Regional Wholesalers"
+          },
+          {
+            "href": "beauty-supply-store-wholesale-human-hair.html",
+            "label": "Beauty Supply Store Wholesale Partner"
+          },
+          {
+            "href": "uk-europe-salon-hair-extensions-supplier.html",
+            "label": "UK &amp; EU Salon Hair Extensions Supplier"
+          },
+          {
+            "href": "613-blonde-raw-virgin-hair-wholesale.html",
+            "label": "613 Blonde Raw Virgin Hair Wholesale"
+          }
+        ],
+        "contactQuoteHref": "/quote/",
+        "copyright": "&amp;copy;",
+        "indent": "  "
+      },
+      "relatedCount": 1
+    },
+    {
+      "file": "uk-europe-salon-hair-extensions-supplier.html",
+      "loc": "https://weftdirect.com/uk-europe-salon-hair-extensions-supplier.html",
+      "header": {
+        "nested": false,
+        "current": null,
+        "quoteHref": "/quote/",
+        "assetPrefix": "",
+        "pathPrefix": ""
+      },
+      "footer": {
+        "nested": false,
+        "assetPrefix": "",
+        "pathPrefix": "",
+        "brandHtml": "\n          <p>Human Hair Wholesale Supplier for salons, hair brands and wholesale buyers.</p>\n          <p>WeftDirect is an integrated China-based human hair manufacturer and direct wholesale supplier.</p>",
+        "guides": [
+          {
+            "href": "virgin-hair-weft-wholesale.html",
+            "label": "Virgin Hair Weft Wholesale"
+          },
+          {
+            "href": "hd-lace-closures-frontals-bulk.html",
+            "label": "HD Lace Closures &amp; Frontals Bulk"
+          },
+          {
+            "href": "salon-hair-extensions-supplier.html",
+            "label": "Salon &amp; Wig Store Hair Supplier"
+          },
+          {
+            "href": "single-drawn-vs-double-drawn-hair.html",
+            "label": "Single Drawn vs Double Drawn"
+          },
+          {
+            "href": "hd-lace-vs-transparent-lace.html",
+            "label": "HD Lace vs Transparent Lace"
+          },
+          {
+            "href": "wholesale-sample-and-moq-guide.html",
+            "label": "Sample &amp; Wholesale Quote Guide"
+          },
+          {
+            "href": "private-label-oem-human-hair.html",
+            "label": "Private Label &amp; OEM Human Hair"
+          },
+          {
+            "href": "human-hair-supplier-for-distributors.html",
+            "label": "Human Hair Supplier for Distributors"
+          },
+          {
+            "href": "613-bleachable-raw-remy-hair-guide.html",
+            "label": "613 Bleachable Raw Remy Hair Guide"
+          },
+          {
+            "href": "bulk-human-hair-for-wig-makers.html",
+            "label": "Bulk Human Hair for Wig Makers"
+          },
+          {
+            "href": "hair-distributors-regional-wholesalers.html",
+            "label": "Hair Distributors &amp; Regional Wholesalers"
+          },
+          {
+            "href": "beauty-supply-store-wholesale-human-hair.html",
+            "label": "Beauty Supply Store Wholesale Partner"
+          },
+          {
+            "href": "uk-europe-salon-hair-extensions-supplier.html",
+            "label": "UK &amp; EU Salon Hair Extensions Supplier"
+          },
+          {
+            "href": "613-blonde-raw-virgin-hair-wholesale.html",
+            "label": "613 Blonde Raw Virgin Hair Wholesale"
+          }
+        ],
+        "contactQuoteHref": "/quote/",
+        "copyright": "&amp;copy;",
+        "indent": "  "
+      },
+      "relatedCount": 1
+    },
+    {
+      "file": "613-blonde-raw-virgin-hair-wholesale.html",
+      "loc": "https://weftdirect.com/613-blonde-raw-virgin-hair-wholesale.html",
+      "header": {
+        "nested": false,
+        "current": null,
+        "quoteHref": "/quote/?product=wefts",
+        "assetPrefix": "",
+        "pathPrefix": ""
+      },
+      "footer": {
+        "nested": false,
+        "assetPrefix": "",
+        "pathPrefix": "",
+        "brandHtml": "\n          <p>Human Hair Wholesale Supplier for salons, hair brands and wholesale buyers.</p>\n          <p>WeftDirect is an integrated China-based human hair manufacturer and direct wholesale supplier.</p>",
+        "guides": [
+          {
+            "href": "virgin-hair-weft-wholesale.html",
+            "label": "Virgin Hair Weft Wholesale"
+          },
+          {
+            "href": "hd-lace-closures-frontals-bulk.html",
+            "label": "HD Lace Closures &amp; Frontals Bulk"
+          },
+          {
+            "href": "salon-hair-extensions-supplier.html",
+            "label": "Salon &amp; Wig Store Hair Supplier"
+          },
+          {
+            "href": "single-drawn-vs-double-drawn-hair.html",
+            "label": "Single Drawn vs Double Drawn"
+          },
+          {
+            "href": "hd-lace-vs-transparent-lace.html",
+            "label": "HD Lace vs Transparent Lace"
+          },
+          {
+            "href": "wholesale-sample-and-moq-guide.html",
+            "label": "Sample &amp; Wholesale Quote Guide"
+          },
+          {
+            "href": "private-label-oem-human-hair.html",
+            "label": "Private Label &amp; OEM Human Hair"
+          },
+          {
+            "href": "human-hair-supplier-for-distributors.html",
+            "label": "Human Hair Supplier for Distributors"
+          },
+          {
+            "href": "613-bleachable-raw-remy-hair-guide.html",
+            "label": "613 Bleachable Raw Remy Hair Guide"
+          },
+          {
+            "href": "bulk-human-hair-for-wig-makers.html",
+            "label": "Bulk Human Hair for Wig Makers"
+          },
+          {
+            "href": "hair-distributors-regional-wholesalers.html",
+            "label": "Hair Distributors &amp; Regional Wholesalers"
+          },
+          {
+            "href": "beauty-supply-store-wholesale-human-hair.html",
+            "label": "Beauty Supply Store Wholesale Partner"
+          },
+          {
+            "href": "uk-europe-salon-hair-extensions-supplier.html",
+            "label": "UK &amp; EU Salon Hair Extensions Supplier"
+          },
+          {
+            "href": "613-blonde-raw-virgin-hair-wholesale.html",
+            "label": "613 Blonde Raw Virgin Hair Wholesale"
+          }
+        ],
+        "contactQuoteHref": "/quote/?product=wefts",
+        "copyright": "&amp;copy;",
+        "indent": "  "
+      },
+      "relatedCount": 1
+    },
+    {
+      "file": "raw-vs-virgin-remy-human-hair.html",
+      "loc": "https://weftdirect.com/raw-vs-virgin-remy-human-hair.html",
+      "header": {
+        "nested": false,
+        "current": null,
+        "quoteHref": "/quote/?product=wefts",
+        "assetPrefix": "",
+        "pathPrefix": ""
+      },
+      "footer": {
+        "nested": false,
+        "assetPrefix": "",
+        "pathPrefix": "",
+        "brandHtml": "\n          <p>Human Hair Wholesale Supplier for salons, hair brands and wholesale buyers.</p>\n          <p>WeftDirect is an integrated China-based human hair manufacturer and direct wholesale supplier.</p>",
+        "guides": [
+          {
+            "href": "virgin-hair-weft-wholesale.html",
+            "label": "Virgin Hair Weft Wholesale"
+          },
+          {
+            "href": "hd-lace-closures-frontals-bulk.html",
+            "label": "HD Lace Closures &amp; Frontals Bulk"
+          },
+          {
+            "href": "salon-hair-extensions-supplier.html",
+            "label": "Salon &amp; Wig Store Hair Supplier"
+          },
+          {
+            "href": "single-drawn-vs-double-drawn-hair.html",
+            "label": "Single Drawn vs Double Drawn"
+          },
+          {
+            "href": "hd-lace-vs-transparent-lace.html",
+            "label": "HD Lace vs Transparent Lace"
+          },
+          {
+            "href": "wholesale-sample-and-moq-guide.html",
+            "label": "Sample &amp; Wholesale Quote Guide"
+          },
+          {
+            "href": "private-label-oem-human-hair.html",
+            "label": "Private Label &amp; OEM Human Hair"
+          },
+          {
+            "href": "human-hair-supplier-for-distributors.html",
+            "label": "Human Hair Supplier for Distributors"
+          },
+          {
+            "href": "613-bleachable-raw-remy-hair-guide.html",
+            "label": "613 Bleachable Raw Remy Hair Guide"
+          },
+          {
+            "href": "bulk-human-hair-for-wig-makers.html",
+            "label": "Bulk Human Hair for Wig Makers"
+          },
+          {
+            "href": "hair-distributors-regional-wholesalers.html",
+            "label": "Hair Distributors &amp; Regional Wholesalers"
+          },
+          {
+            "href": "beauty-supply-store-wholesale-human-hair.html",
+            "label": "Beauty Supply Store Wholesale Partner"
+          },
+          {
+            "href": "uk-europe-salon-hair-extensions-supplier.html",
+            "label": "UK &amp; EU Salon Hair Extensions Supplier"
+          },
+          {
+            "href": "613-blonde-raw-virgin-hair-wholesale.html",
+            "label": "613 Blonde Raw Virgin Hair Wholesale"
+          }
+        ],
+        "contactQuoteHref": "/quote/?product=wefts",
+        "copyright": "&amp;copy;",
+        "indent": "  "
+      },
+      "relatedCount": 1
+    },
+    {
+      "file": "machine-weft-vs-hand-tied-weft.html",
+      "loc": "https://weftdirect.com/machine-weft-vs-hand-tied-weft.html",
+      "header": {
+        "nested": false,
+        "current": null,
+        "quoteHref": "/quote/?product=wefts",
+        "assetPrefix": "",
+        "pathPrefix": ""
+      },
+      "footer": {
+        "nested": false,
+        "assetPrefix": "",
+        "pathPrefix": "",
+        "brandHtml": "\n          <p>Human Hair Wholesale Supplier for salons, hair brands and wholesale buyers.</p>\n          <p>WeftDirect is an integrated China-based human hair manufacturer and direct wholesale supplier.</p>",
+        "guides": [
+          {
+            "href": "virgin-hair-weft-wholesale.html",
+            "label": "Virgin Hair Weft Wholesale"
+          },
+          {
+            "href": "hd-lace-closures-frontals-bulk.html",
+            "label": "HD Lace Closures &amp; Frontals Bulk"
+          },
+          {
+            "href": "salon-hair-extensions-supplier.html",
+            "label": "Salon &amp; Wig Store Hair Supplier"
+          },
+          {
+            "href": "single-drawn-vs-double-drawn-hair.html",
+            "label": "Single Drawn vs Double Drawn"
+          },
+          {
+            "href": "hd-lace-vs-transparent-lace.html",
+            "label": "HD Lace vs Transparent Lace"
+          },
+          {
+            "href": "wholesale-sample-and-moq-guide.html",
+            "label": "Sample &amp; Wholesale Quote Guide"
+          },
+          {
+            "href": "private-label-oem-human-hair.html",
+            "label": "Private Label &amp; OEM Human Hair"
+          },
+          {
+            "href": "human-hair-supplier-for-distributors.html",
+            "label": "Human Hair Supplier for Distributors"
+          },
+          {
+            "href": "613-bleachable-raw-remy-hair-guide.html",
+            "label": "613 Bleachable Raw Remy Hair Guide"
+          },
+          {
+            "href": "bulk-human-hair-for-wig-makers.html",
+            "label": "Bulk Human Hair for Wig Makers"
+          },
+          {
+            "href": "hair-distributors-regional-wholesalers.html",
+            "label": "Hair Distributors &amp; Regional Wholesalers"
+          },
+          {
+            "href": "beauty-supply-store-wholesale-human-hair.html",
+            "label": "Beauty Supply Store Wholesale Partner"
+          },
+          {
+            "href": "uk-europe-salon-hair-extensions-supplier.html",
+            "label": "UK &amp; EU Salon Hair Extensions Supplier"
+          },
+          {
+            "href": "613-blonde-raw-virgin-hair-wholesale.html",
+            "label": "613 Blonde Raw Virgin Hair Wholesale"
+          },
+          {
+            "href": "genius-weft-wholesale.html",
+            "label": "Genius Weft Wholesale"
+          }
+        ],
+        "contactQuoteHref": "/quote/?product=wefts",
+        "copyright": "&amp;copy;",
+        "indent": "  "
+      },
+      "relatedCount": 1
+    },
+    {
+      "file": "genius-weft-wholesale.html",
+      "loc": "https://weftdirect.com/genius-weft-wholesale.html",
+      "header": {
+        "nested": false,
+        "current": null,
+        "quoteHref": "/quote/?product=wefts",
+        "assetPrefix": "",
+        "pathPrefix": ""
+      },
+      "footer": {
+        "nested": false,
+        "assetPrefix": "",
+        "pathPrefix": "",
+        "brandHtml": "\n          <p>Integrated China-based human hair manufacturer and direct wholesale supplier for overseas salons, wig stores, independent brands and wholesalers.</p>",
+        "guides": [
+          {
+            "href": "virgin-hair-weft-wholesale.html",
+            "label": "Virgin Hair Weft Wholesale"
+          },
+          {
+            "href": "genius-weft-wholesale.html",
+            "label": "Genius Weft Wholesale"
+          },
+          {
+            "href": "hd-lace-closures-frontals-bulk.html",
+            "label": "HD Lace Closures &amp; Frontals Bulk"
+          },
+          {
+            "href": "salon-hair-extensions-supplier.html",
+            "label": "Salon &amp; Wig Store Hair Supplier"
+          },
+          {
+            "href": "single-drawn-vs-double-drawn-hair.html",
+            "label": "Single Drawn vs Double Drawn"
+          },
+          {
+            "href": "hd-lace-vs-transparent-lace.html",
+            "label": "HD Lace vs Transparent Lace"
+          },
+          {
+            "href": "machine-weft-vs-hand-tied-weft.html",
+            "label": "Machine Weft vs Hand-Tied Weft"
+          },
+          {
+            "href": "raw-vs-virgin-remy-human-hair.html",
+            "label": "Raw vs Virgin Remy Human Hair"
+          },
+          {
+            "href": "wholesale-sample-and-moq-guide.html",
+            "label": "Sample &amp; Wholesale Quote Guide"
+          },
+          {
+            "href": "private-label-oem-human-hair.html",
+            "label": "Private Label &amp; OEM Human Hair"
+          },
+          {
+            "href": "human-hair-supplier-for-distributors.html",
+            "label": "Human Hair Supplier for Distributors"
+          },
+          {
+            "href": "613-bleachable-raw-remy-hair-guide.html",
+            "label": "613 Bleachable Raw Remy Hair Guide"
+          },
+          {
+            "href": "bulk-human-hair-for-wig-makers.html",
+            "label": "Bulk Human Hair for Wig Makers"
+          },
+          {
+            "href": "hair-distributors-regional-wholesalers.html",
+            "label": "Hair Distributors &amp; Regional Wholesalers"
+          },
+          {
+            "href": "beauty-supply-store-wholesale-human-hair.html",
+            "label": "Beauty Supply Store Wholesale Partner"
+          },
+          {
+            "href": "uk-europe-salon-hair-extensions-supplier.html",
+            "label": "UK &amp; EU Salon Hair Extensions Supplier"
+          },
+          {
+            "href": "613-blonde-raw-virgin-hair-wholesale.html",
+            "label": "613 Blonde Raw Virgin Hair Wholesale"
+          }
+        ],
+        "contactQuoteHref": "/quote/?product=wefts",
+        "copyright": "&copy;",
+        "indent": "  "
+      },
+      "relatedCount": 0
+    }
+  ]
+}
