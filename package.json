@@ -1,0 +1,8 @@
+{
+  "name": "weftdirect-site",
+  "private": true,
+  "description": "Static WeftDirect wholesale site. Unit tests cover the hair bundle calculator.",
+  "scripts": {
+    "test": "node --test tests/bundle-calculator.test.js"
+  }
+}

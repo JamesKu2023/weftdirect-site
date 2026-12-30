@@ -55,6 +55,8 @@ p { margin: 0 0 1em; }
 .nav a { color: var(--ink-2); text-decoration: none; font-size: 0.95rem; padding: 6px 0; border-bottom: 1px solid transparent; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--gold-soft); }
 .nav a.btn { border-bottom: 0; }
+.nav a.btn-primary, .nav a.btn-primary:hover { color: #FAF8F5; }
+.nav a.btn-primary:hover { color: #fff; }
 .nav-toggle { display: none; background: none; border: 1px solid var(--line-strong); border-radius: 6px; padding: 8px 12px; font: inherit; font-size: 0.9rem; color: var(--ink); cursor: pointer; }
 
 /* Buttons */
@@ -182,6 +184,7 @@ fieldset { border: 0; padding: 0; margin: 0 0 20px; }
   .nav.open { display: flex; }
   .nav a { padding: 12px 0; border-bottom: 1px solid var(--line); }
   .nav a.btn { margin-top: 12px; border-bottom: 0; }
+  .nav a.btn-primary { color: #FAF8F5; }
   .grid-2, .grid-4, .field-row, .check-grid, .footer-grid { grid-template-columns: 1fr; }
   .spec-table th, .spec-table td { display: block; width: 100%; }
   .spec-table th { padding-bottom: 4px; border-bottom: 0; }
@@ -393,3 +396,34 @@ img { height: auto; }
 }
 .tier-note { margin-top: 18px; }
 .spec-caption { text-align: left; caption-side: bottom; padding-top: 8px; }
+
+/* Hair bundle calculator */
+.calc-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(22px, 4vw, 40px); align-items: start; }
+.calc-card, .calc-results { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: clamp(20px, 3vw, 30px); }
+.calc-results { position: sticky; top: 92px; }
+.calc-results h2 { font-size: 1.55rem; }
+.choice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.choice-grid.choice-3 { grid-template-columns: repeat(3, 1fr); }
+.choice { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line-strong); border-radius: 10px; padding: 10px 12px; background: #fff; cursor: pointer; font-size: 0.94rem; }
+.choice:has(input:checked) { border-color: var(--bronze); background: var(--ivory-2); }
+.choice input { accent-color: var(--bronze); width: 16px; height: 16px; flex-shrink: 0; }
+.length-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.length-grid .choice { justify-content: center; padding: 10px 6px; }
+.qty-presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.qty-presets button { border: 1px solid var(--line-strong); background: #fff; border-radius: 999px; padding: 7px 14px; font: inherit; cursor: pointer; }
+.qty-presets button:hover { border-color: var(--bronze); color: var(--bronze-dark); }
+.result-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+.metric { background: var(--ivory-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px 12px; }
+.metric span { display: block; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.metric strong { display: block; font-family: var(--serif); font-size: 1.7rem; line-height: 1.15; margin-top: 4px; }
+.calc-note { font-size: 0.92rem; color: var(--ink-2); }
+input[type="number"] { width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: #fff; border: 1px solid var(--line-strong); border-radius: 6px; padding: 11px 13px; }
+@media (max-width: 960px) {
+  .calc-layout { grid-template-columns: 1fr; }
+  .calc-results { position: static; }
+}
+@media (max-width: 760px) {
+  .choice-grid, .choice-grid.choice-3, .result-metrics { grid-template-columns: 1fr; }
+  .length-grid { grid-template-columns: repeat(4, 1fr); }
+  .nav { gap: 0; }
+}
