@@ -14,7 +14,7 @@
   var MIN_LENGTH = 10;
   var MAX_LENGTH = 30;
   var MAX_HEADS = 200;
-  var QUOTE_BASE = "https://weftdirect-quote.apps.grok.bot/";
+  var QUOTE_BASE = "/quote/";
 
   var LENGTHS = [10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30];
 
@@ -211,7 +211,9 @@
       "heads=" + encodeURIComponent(String(result.heads)),
       "lace=" + encodeURIComponent(result.lace.id),
       "fullness=" + encodeURIComponent(result.fullness.id),
-      "grams=" + encodeURIComponent(String(result.totalGrams))
+      "grams=" + encodeURIComponent(String(result.totalGrams)),
+      "qty=" + encodeURIComponent(String(result.totalBundles) + " bundles"),
+      "summary=" + encodeURIComponent(buildSpecsText(result))
     ];
     return QUOTE_BASE + "?" + params.join("&");
   }

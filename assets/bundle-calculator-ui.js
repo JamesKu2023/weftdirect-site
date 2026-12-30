@@ -61,7 +61,7 @@
       setText("out-summary", result.errors.join(" "));
       if (quoteBtn) {
         quoteBtn.setAttribute("aria-disabled", "true");
-        quoteBtn.href = "https://weftdirect-quote.apps.grok.bot/?product=wefts";
+        quoteBtn.href = "/quote/?product=wefts";
       }
       return;
     }

@@ -80,16 +80,84 @@
   var previewWrap = document.getElementById("preview-wrap");
   var preview = document.getElementById("inquiry-preview");
 
-  /* Preselect product interest from ?product=wefts|lace|oem|private|other */
+  /* Prefill from ?product= and bundle-calculator query parameters */
   var map = { wefts: "Wefts & Bundles", lace: "Lace Closures & Frontals", oem: "Custom OEM", private: "Private Label", other: "Other" };
+  var laceMap = {
+    none: "Leave-out / no lace piece",
+    "4x4": "4x4 closure",
+    "5x5": "5x5 closure",
+    "13x4": "13x4 frontal",
+    "13x6": "13x6 frontal"
+  };
+  var fullnessMap = { natural: "Natural", full: "Full (Standard)", extra: "Extra Full" };
+
+  function setField(name, value) {
+    var el = form.elements[name];
+    if (el && typeof el.value === "string" && value) el.value = value;
+  }
+
+  function checkProduct(label) {
+    var boxes = form.querySelectorAll('input[name="product"]');
+    for (var i = 0; i < boxes.length; i++) {
+      if (boxes[i].value === label) boxes[i].checked = true;
+    }
+  }
+
+  function checkOrderType(value) {
+    var radios = form.querySelectorAll('input[name="order_type"]');
+    for (var i = 0; i < radios.length; i++) {
+      if (radios[i].value === value) radios[i].checked = true;
+    }
+  }
+
   try {
-    var p = new URLSearchParams(window.location.search).get("product");
-    if (p && map[p.toLowerCase()]) {
-      var boxes = form.querySelectorAll('input[name="product"]');
-      for (var i = 0; i < boxes.length; i++) {
-        if (boxes[i].value === map[p.toLowerCase()]) boxes[i].checked = true;
+    var params = new URLSearchParams(window.location.search);
+    var p = params.get("product");
+    if (p && map[p.toLowerCase()]) checkProduct(map[p.toLowerCase()]);
+    if (params.get("line") === "weft-bundles") checkProduct("Wefts & Bundles");
+    if (params.get("lace") && params.get("lace") !== "none") checkProduct("Lace Closures & Frontals");
+
+    var texture = params.get("texture") || "";
+    var lengths = params.get("lengths") || "";
+    var lengthBits = [];
+    if (lengths) lengthBits.push(lengths);
+    if (texture) lengthBits.push(texture);
+    if (lengthBits.length) setField("lengths", lengthBits.join(", "));
+
+    var qty = params.get("qty") || "";
+    var bundles = params.get("bundles") || "";
+    var heads = params.get("heads") || "";
+    if (!qty && bundles) {
+      qty = bundles + (bundles === "1" ? " bundle" : " bundles");
+      if (heads && heads !== "1") qty += " / " + heads + " heads";
+    }
+    if (qty) setField("qty", qty);
+
+    var summary = params.get("summary") || params.get("message") || "";
+    if (!summary) {
+      var detail = [];
+      if (params.get("line")) detail.push("Line: " + params.get("line"));
+      if (texture) detail.push("Texture: " + texture);
+      if (lengths) detail.push("Lengths: " + lengths);
+      if (params.get("lace")) detail.push("Lace piece: " + (laceMap[params.get("lace")] || params.get("lace")));
+      if (params.get("fullness")) detail.push("Fullness: " + (fullnessMap[params.get("fullness")] || params.get("fullness")));
+      if (params.get("bundlesPerHead")) detail.push("Bundles per head: " + params.get("bundlesPerHead"));
+      if (bundles) detail.push("Total bundles: " + bundles);
+      if (heads) detail.push("Heads / sets: " + heads);
+      if (params.get("grams")) detail.push("Planning weight: " + params.get("grams") + " g");
+      if (detail.length) {
+        summary = "Calculator / catalog specs:\n" + detail.join("\n") + "\nExact wholesale specs and quotes are confirmed in writing per order.";
       }
     }
+    if (summary) setField("message", summary);
+
+    var orderType = (params.get("order_type") || params.get("orderType") || "").toLowerCase();
+    if (orderType === "sample") checkOrderType("Sample");
+    else if (orderType === "both") checkOrderType("Both");
+    else if (orderType === "bulk" || (heads && heads !== "1") || params.get("buyerType") === "wholesale") checkOrderType("Bulk");
+
+    var prefillNote = document.getElementById("prefill-note");
+    if (prefillNote && (p || lengths || texture || bundles || summary || qty)) prefillNote.hidden = false;
   } catch (e) { /* ignore */ }
 
   function val(name) {

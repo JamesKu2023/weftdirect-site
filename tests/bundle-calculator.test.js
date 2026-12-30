@@ -148,7 +148,7 @@ describe("chart helper", function () {
 });
 
 describe("quote URL", function () {
-  it("passes weft product, texture, lengths and bundle count to the quote builder", function () {
+  it("passes weft product, texture, lengths and bundle count to the on-site quote form", function () {
     const result = calc.calculate(
       baseInput({
         texture: "loose-wave",
@@ -159,14 +159,16 @@ describe("quote URL", function () {
         heads: 5
       })
     );
-    const url = new URL(result.quoteUrl);
-    assert.equal(url.origin + url.pathname, "https://weftdirect-quote.apps.grok.bot/");
+    const url = new URL(result.quoteUrl, "https://weftdirect.com");
+    assert.equal(url.origin + url.pathname, "https://weftdirect.com/quote/");
     assert.equal(url.searchParams.get("product"), "wefts");
     assert.equal(url.searchParams.get("line"), "weft-bundles");
     assert.equal(url.searchParams.get("texture"), "Loose wave");
     assert.equal(url.searchParams.get("lengths"), '18"/20"/22"');
     assert.equal(url.searchParams.get("bundles"), String(result.totalBundles));
     assert.equal(url.searchParams.get("heads"), "5");
+    assert.equal(url.searchParams.get("qty"), result.totalBundles + " bundles");
+    assert.match(url.searchParams.get("summary"), /Exact wholesale specs and quotes are confirmed in writing per order/);
     assert.match(result.specsText, /Exact wholesale specs and quotes are confirmed in writing per order/);
   });
 });
