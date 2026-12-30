@@ -9,10 +9,12 @@
  * maintenance step; Pages does not need to run it.
  *
  * Sitemap lastmod:
- *   git log -1 --format=%cs -- <content-page>
- * Only a URL whose published HTML (or the src/partials that generate it)
- * actually changed gets a new lastmod. Unchanged pages keep the previous
- * sitemap value.
+ *   git log -1 --format=%cs -- <file>
+ * A URL is updated only when that page's generated HTML actually changed.
+ * The new lastmod is the newest git commit date among the published page and
+ * the sources that generate it: src/<page>, plus a shared partial only when
+ * that partial changed after the published page was last committed.
+ * Unchanged pages keep the previous sitemap value.
  *
  * Shallow-clone fallback:
  *   If the repository is shallow, git log cannot see the real last change for
@@ -111,6 +113,58 @@ function gitLastmod(file) {
   }
 }
 
+function gitLastCommit(file) {
+  try {
+    const line = git(["log", "-1", "--format=%H %cs", "--", file]);
+    if (!line) return null;
+    const [hash, date] = line.split(" ");
+    return hash && date ? { hash, date } : null;
+  } catch {
+    return null;
+  }
+}
+
+function newestDate(dates) {
+  const valid = dates.filter(Boolean).sort();
+  return valid.length ? valid[valid.length - 1] : null;
+}
+
+function fileChangedSince(file, sinceHash) {
+  try {
+    if (git(["status", "--porcelain", "--", file])) return true;
+    if (!sinceHash) return Boolean(gitLastCommit(file));
+    return Boolean(git(["diff", "--name-only", `${sinceHash}..HEAD`, "--", file]));
+  } catch {
+    return false;
+  }
+}
+
+function generatingPartials(page) {
+  const files = [
+    "partials/header.html",
+    "partials/footer.html",
+    "partials/pages.json",
+    "partials/related-guides.mjs",
+  ];
+  const relatedCount = Number(page.relatedCount) || 0;
+  const safe = page.file.replaceAll("/", "__");
+  for (let i = 0; i < relatedCount; i += 1) {
+    files.push(path.join("partials/related-guides", `${safe}.${i}.html`));
+  }
+  return files;
+}
+
+function lastmodForChangedPage(page) {
+  const published = gitLastCommit(page.file);
+  const dates = [published?.date, gitLastmod(path.join("src", page.file))];
+  for (const partial of generatingPartials(page)) {
+    if (fileChangedSince(partial, published?.hash)) {
+      dates.push(gitLastmod(partial));
+    }
+  }
+  return newestDate(dates);
+}
+
 function parseSitemap(xml) {
   const entries = [];
   const blockRe = /<url>\s*<loc>(.*?)<\/loc>\s*<lastmod>(.*?)<\/lastmod>\s*<changefreq>(.*?)<\/changefreq>\s*<priority>(.*?)<\/priority>\s*<\/url>/g;
@@ -144,29 +198,6 @@ ${body}
 `;
 }
 
-function sourceChanged(page, publishedChanged) {
-  if (publishedChanged) return true;
-  const watch = [
-    path.join("src", page.file),
-    "partials/header.html",
-    "partials/footer.html",
-    "partials/pages.json",
-    "partials/related-guides.mjs",
-  ];
-  for (let i = 0; i < page.relatedCount; i += 1) {
-    const safe = page.file.replaceAll("/", "__");
-    watch.push(path.join("partials/related-guides", `${safe}.${i}.html`));
-  }
-  try {
-    const dirty = git(["status", "--porcelain", "--", ...watch]);
-    if (dirty) return true;
-    const unstagedVsHead = git(["diff", "--name-only", "HEAD", "--", page.file, ...watch]);
-    return Boolean(unstagedVsHead);
-  } catch {
-    return publishedChanged;
-  }
-}
-
 function updateSitemap(pages, publishedChanges) {
   const previousXml = fs.existsSync(SITEMAP_PATH) ? read(SITEMAP_PATH) : "";
   const previous = parseSitemap(previousXml);
@@ -185,16 +216,13 @@ function updateSitemap(pages, publishedChanges) {
     const prev = previousByLoc.get(page.loc);
     if (!prev) throw new Error(`Sitemap is missing ${page.loc}`);
     let lastmod = prev.lastmod;
-    if (!shallow) {
-      const publishedChanged = publishedChanges.has(page.file);
-      if (sourceChanged(page, publishedChanged)) {
-        const date = gitLastmod(page.file) || gitLastmod(path.join("src", page.file));
-        if (date) lastmod = date;
-        else {
-          console.log(
-            `Sitemap lastmod fallback for ${page.file}: git log returned no date; keeping ${prev.lastmod}.`
-          );
-        }
+    if (!shallow && publishedChanges.has(page.file)) {
+      const date = lastmodForChangedPage(page);
+      if (date) lastmod = date;
+      else {
+        console.log(
+          `Sitemap lastmod fallback for ${page.file}: git log returned no date; keeping ${prev.lastmod}.`
+        );
       }
     }
     return { ...prev, lastmod };

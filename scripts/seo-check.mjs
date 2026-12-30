@@ -46,6 +46,7 @@ const RED_LINE_TERMS = [
   // does not introduce a public hit for that name.
   ["Ja", "mes", " ", "Ku"].join(""),
   ["Ja", "mesKu"].join(""),
+  ["渠", "文", "峰"].join(""),
 ];
 
 const failures = [];
