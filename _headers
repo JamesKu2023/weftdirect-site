@@ -19,6 +19,12 @@
 /bundle-calculator/*
   Cache-Control: public, max-age=0, must-revalidate
 
+/quote/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/quote/*
+  Cache-Control: public, max-age=0, must-revalidate
+
 /assets/*
   Cache-Control: public, max-age=604800
 
