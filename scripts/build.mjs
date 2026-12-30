@@ -201,8 +201,8 @@ ${body}
 function updateSitemap(pages, publishedChanges) {
   const previousXml = fs.existsSync(SITEMAP_PATH) ? read(SITEMAP_PATH) : "";
   const previous = parseSitemap(previousXml);
-  if (previous.length !== 23) {
-    throw new Error(`Expected 23 sitemap URLs before update, found ${previous.length}`);
+  if (previous.length === 0) {
+    throw new Error("Expected existing sitemap URLs before update, found 0");
   }
   const previousByLoc = new Map(previous.map((entry) => [entry.loc, entry]));
   const shallow = isShallowRepo();
@@ -212,23 +212,37 @@ function updateSitemap(pages, publishedChanges) {
     );
   }
 
+  const fallbackLastmod = newestDate(previous.map((entry) => entry.lastmod));
   const next = pages.map((page) => {
     const prev = previousByLoc.get(page.loc);
-    if (!prev) throw new Error(`Sitemap is missing ${page.loc}`);
-    let lastmod = prev.lastmod;
-    if (!shallow && publishedChanges.has(page.file)) {
+    let lastmod = prev?.lastmod || null;
+    if (!shallow && (!prev || publishedChanges.has(page.file))) {
       const date = lastmodForChangedPage(page);
       if (date) lastmod = date;
-      else {
+      else if (prev) {
         console.log(
           `Sitemap lastmod fallback for ${page.file}: git log returned no date; keeping ${prev.lastmod}.`
         );
       }
     }
-    return { ...prev, lastmod };
+    if (!lastmod) {
+      if (!fallbackLastmod) {
+        throw new Error(`Sitemap is missing a lastmod for ${page.loc}`);
+      }
+      console.log(
+        `Sitemap lastmod fallback for ${page.file}: using existing sitemap date ${fallbackLastmod}.`
+      );
+      lastmod = fallbackLastmod;
+    }
+    return {
+      loc: page.loc,
+      lastmod,
+      changefreq: prev?.changefreq || "monthly",
+      priority: prev?.priority || "0.5",
+    };
   });
 
-  if (next.length !== 23) {
+  if (next.length !== pages.length) {
     throw new Error(`Refusing to write a sitemap with ${next.length} URLs`);
   }
   const xml = renderSitemap(next);
@@ -238,8 +252,8 @@ function updateSitemap(pages, publishedChanges) {
 
 function main() {
   const config = JSON.parse(read(path.join(ROOT, "partials/pages.json")));
-  if (!Array.isArray(config.pages) || config.pages.length !== 23) {
-    throw new Error("partials/pages.json must list all 23 content pages");
+  if (!Array.isArray(config.pages) || config.pages.length !== 25) {
+    throw new Error("partials/pages.json must list all 25 content pages");
   }
 
   const publishedChanges = new Set();
