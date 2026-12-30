@@ -1,0 +1,36 @@
+name: SEO check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  seo-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Rebuild static HTML
+        run: node scripts/build.mjs
+
+      - name: Confirm rebuild does not rewrite committed HTML
+        run: git diff --exit-code -- '*.html' 'quote/*.html' 'bundle-calculator/*.html' sitemap.xml
+
+      - name: Run SEO checks
+        run: node scripts/seo-check.mjs
+
+      - name: Run lastmod regression
+        run: node scripts/lastmod-regression.mjs
+
+      - name: Run unit tests
+        run: npm test
