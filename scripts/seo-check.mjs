@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Static SEO checks for the 23 published content pages.
+ * Static SEO checks for the 25 published content pages.
  * Fails on title/description length, invalid JSON-LD, broken local links,
  * or red-line terms.
  */
@@ -34,6 +34,8 @@ const CONTENT_PAGES = [
   "raw-vs-virgin-remy-human-hair.html",
   "machine-weft-vs-hand-tied-weft.html",
   "genius-weft-wholesale.html",
+  "privacy.html",
+  "data-deletion.html",
 ];
 
 const RED_LINE_TERMS = [
@@ -146,14 +148,14 @@ function checkPage(file) {
 function checkSitemap() {
   const xml = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
   const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-  if (locs.length !== 23) fail(`sitemap.xml has ${locs.length} URLs, expected 23`);
+  if (locs.length !== 25) fail(`sitemap.xml has ${locs.length} URLs, expected 25`);
   if (locs.some((loc) => loc.includes("google521b6c50400999b8"))) {
     fail("sitemap.xml must not include the Google verification file");
   }
 }
 
-if (CONTENT_PAGES.length !== 23) {
-  fail(`Checker is configured for ${CONTENT_PAGES.length} pages, expected 23`);
+if (CONTENT_PAGES.length !== 25) {
+  fail(`Checker is configured for ${CONTENT_PAGES.length} pages, expected 25`);
 }
 
 for (const file of CONTENT_PAGES) {
@@ -168,7 +170,7 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log("SEO check passed for 23 content pages.");
+console.log("SEO check passed for 25 content pages.");
 console.log(" - title length <= 60");
 console.log(" - meta description length 140-155");
 console.log(" - JSON-LD parses");
