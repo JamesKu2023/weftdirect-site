@@ -63,7 +63,7 @@ jobs:
           echo "Submitting ${#URLS[@]} URL(s) to IndexNow:"
           printf ' - %s\n' "${URLS[@]}"
 
-          python3 - "$URLS" <<'PY'
+          python3 - "${URLS[@]}" <<'PY'
           import json, sys
           urls = sys.argv[1:]
           payload = {
