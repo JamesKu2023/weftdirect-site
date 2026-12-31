@@ -252,8 +252,8 @@ function updateSitemap(pages, publishedChanges) {
 
 function main() {
   const config = JSON.parse(read(path.join(ROOT, "partials/pages.json")));
-  if (!Array.isArray(config.pages) || config.pages.length !== 25) {
-    throw new Error("partials/pages.json must list all 25 content pages");
+  if (!Array.isArray(config.pages) || config.pages.length !== 30) {
+    throw new Error("partials/pages.json must list all 30 content pages");
   }
 
   const publishedChanges = new Set();

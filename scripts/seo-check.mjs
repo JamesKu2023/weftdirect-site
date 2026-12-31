@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Static SEO checks for the 25 published content pages.
- * Fails on title/description length, invalid JSON-LD, broken local links,
- * or red-line terms.
+ * Static SEO checks for the 30 published content pages.
+ * Fails on title/description length, invalid JSON-LD, bare Product markup,
+ * broken local links, or red-line terms.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -36,6 +36,11 @@ const CONTENT_PAGES = [
   "genius-weft-wholesale.html",
   "privacy.html",
   "data-deletion.html",
+  "hand-tied-vs-genius-weft-for-salons.html",
+  "how-to-test-613-bleachable-wholesale-hair.html",
+  "hair-extension-supplier-for-usa-salons.html",
+  "private-label-hair-packaging-guide.html",
+  "virgin-vs-raw-remy-hair-wholesale-guide.html",
 ];
 
 const RED_LINE_TERMS = [
@@ -101,6 +106,45 @@ function collectRefs(html) {
   return refs;
 }
 
+function typeList(node) {
+  const value = node?.["@type"];
+  if (!value) return [];
+  return Array.isArray(value) ? value.map(String) : [String(value)];
+}
+
+function hasProductSnippetField(node) {
+  return Boolean(node.offers || node.review || node.aggregateRating);
+}
+
+function walkJsonLd(node, file, trail) {
+  if (Array.isArray(node)) {
+    node.forEach((item, index) => walkJsonLd(item, file, `${trail}[${index}]`));
+    return;
+  }
+  if (!node || typeof node !== "object") return;
+  if (typeList(node).includes("Product") && !hasProductSnippetField(node)) {
+    fail(
+      `${file}: bare Product JSON-LD at ${trail} is missing offers, review, or aggregateRating`
+    );
+  }
+  for (const [key, value] of Object.entries(node)) {
+    walkJsonLd(value, file, `${trail}.${key}`);
+  }
+}
+
+function checkJsonLdBlocks(file, html) {
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  if (blocks.length === 0) fail(`${file}: no JSON-LD block`);
+  blocks.forEach((block, index) => {
+    try {
+      const parsed = JSON.parse(block[1]);
+      walkJsonLd(parsed, file, `JSON-LD[${index}]`);
+    } catch (error) {
+      fail(`${file}: JSON-LD block ${index} does not parse (${error.message})`);
+    }
+  });
+}
+
 function checkPage(file) {
   const html = fs.readFileSync(path.join(ROOT, file), "utf8");
   const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/);
@@ -118,15 +162,10 @@ function checkPage(file) {
     }
   }
 
-  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
-  if (blocks.length === 0) fail(`${file}: no JSON-LD block`);
-  blocks.forEach((block, index) => {
-    try {
-      JSON.parse(block[1]);
-    } catch (error) {
-      fail(`${file}: JSON-LD block ${index} does not parse (${error.message})`);
-    }
-  });
+  const canonicalMatch = html.match(/<link rel="canonical" href="([^"]+)"/);
+  if (!canonicalMatch) fail(`${file}: missing canonical link`);
+
+  checkJsonLdBlocks(file, html);
 
   for (const ref of collectRefs(html)) {
     if (ref.startsWith("#")) continue;
@@ -145,23 +184,53 @@ function checkPage(file) {
   }
 }
 
-function checkSitemap() {
-  const xml = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
-  const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-  if (locs.length !== 25) fail(`sitemap.xml has ${locs.length} URLs, expected 25`);
-  if (locs.some((loc) => loc.includes("google521b6c50400999b8"))) {
-    fail("sitemap.xml must not include the Google verification file");
+function walkHtmlFiles(dir, files = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === "node_modules" || entry.name === ".git") continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkHtmlFiles(full, files);
+    else if (entry.name.endsWith(".html") && !/^google/i.test(entry.name)) files.push(full);
+  }
+  return files;
+}
+
+function checkAllHtmlJsonLd() {
+  for (const abs of walkHtmlFiles(ROOT)) {
+    const rel = path.relative(ROOT, abs);
+    if (CONTENT_PAGES.includes(rel)) continue;
+    const html = fs.readFileSync(abs, "utf8");
+    if (!html.includes("application/ld+json")) continue;
+    checkJsonLdBlocks(rel, html);
   }
 }
 
-if (CONTENT_PAGES.length !== 25) {
-  fail(`Checker is configured for ${CONTENT_PAGES.length} pages, expected 25`);
+function checkSitemap() {
+  const xml = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
+  const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+  if (locs.length !== 30) fail(`sitemap.xml has ${locs.length} URLs, expected 30`);
+  if (locs.some((loc) => loc.includes("google521b6c50400999b8"))) {
+    fail("sitemap.xml must not include the Google verification file");
+  }
+  for (const file of CONTENT_PAGES) {
+    const loc =
+      file === "index.html"
+        ? "https://weftdirect.com/"
+        : file.endsWith("/index.html")
+          ? `https://weftdirect.com/${file.replace(/index\.html$/, "")}`
+          : `https://weftdirect.com/${file}`;
+    if (!locs.includes(loc)) fail(`sitemap.xml missing ${loc}`);
+  }
+}
+
+if (CONTENT_PAGES.length !== 30) {
+  fail(`Checker is configured for ${CONTENT_PAGES.length} pages, expected 30`);
 }
 
 for (const file of CONTENT_PAGES) {
   if (!fs.existsSync(path.join(ROOT, file))) fail(`missing content page ${file}`);
   else checkPage(file);
 }
+checkAllHtmlJsonLd();
 checkSitemap();
 
 if (failures.length) {
@@ -170,9 +239,10 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log("SEO check passed for 25 content pages.");
+console.log("SEO check passed for 30 content pages.");
 console.log(" - title length <= 60");
 console.log(" - meta description length 140-155");
 console.log(" - JSON-LD parses");
+console.log(" - no bare Product JSON-LD without offers, review, or aggregateRating");
 console.log(" - local links and image/srcset paths resolve");
 console.log(" - red-line terms: 0 hits");
