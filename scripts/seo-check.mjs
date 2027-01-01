@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Static SEO checks for the 30 published content pages.
+ * Static SEO checks for the 29 published content pages plus the merge redirect stub.
  * Fails on title/description length, invalid JSON-LD, bare Product markup,
- * broken local links, or red-line terms.
+ * broken local links, red-line terms, sitemap count, or missing contextual links.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -40,23 +40,69 @@ const CONTENT_PAGES = [
   "how-to-test-613-bleachable-wholesale-hair.html",
   "hair-extension-supplier-for-usa-salons.html",
   "private-label-hair-packaging-guide.html",
-  "virgin-vs-raw-remy-hair-wholesale-guide.html",
+];
+
+const REDIRECT_STUB = "virgin-vs-raw-remy-hair-wholesale-guide.html";
+const REDIRECT_TARGET = "https://weftdirect.com/raw-vs-virgin-remy-human-hair.html";
+
+const INDEXED_PAGES = [
+  "index.html",
+  "catalog.html",
+  "bundle-calculator/index.html",
+  "virgin-hair-weft-wholesale.html",
+  "hd-lace-closures-frontals-bulk.html",
+  "salon-hair-extensions-supplier.html",
+  "quote/index.html",
+  "private-label-oem-human-hair.html",
+  "human-hair-supplier-for-distributors.html",
+  "beauty-supply-store-wholesale-human-hair.html",
+  "uk-europe-salon-hair-extensions-supplier.html",
+  "613-blonde-raw-virgin-hair-wholesale.html",
+  "genius-weft-wholesale.html",
+];
+
+const UNINDEXED_COMMERCIAL = [
+  "single-drawn-vs-double-drawn-hair.html",
+  "hd-lace-vs-transparent-lace.html",
+  "wholesale-sample-and-moq-guide.html",
+  "quality-policy.html",
+  "contact.html",
+  "613-bleachable-raw-remy-hair-guide.html",
+  "bulk-human-hair-for-wig-makers.html",
+  "hair-distributors-regional-wholesalers.html",
+  "raw-vs-virgin-remy-human-hair.html",
+  "machine-weft-vs-hand-tied-weft.html",
+  "hand-tied-vs-genius-weft-for-salons.html",
+  "how-to-test-613-bleachable-wholesale-hair.html",
+  "hair-extension-supplier-for-usa-salons.html",
+  "private-label-hair-packaging-guide.html",
+];
+
+const KEYWORD_PAGE_MAP = [
+  ["hair bundle calculator", "bundle-calculator/index.html"],
+  ["wholesale hair quote calculator", "quote/index.html"],
+  ["private label human hair wholesale", "private-label-oem-human-hair.html"],
+  ["genius weft wholesale", "genius-weft-wholesale.html"],
+  ["613 blonde human hair wholesale", "613-blonde-raw-virgin-hair-wholesale.html"],
+  ["raw vs virgin remy hair", "raw-vs-virgin-remy-human-hair.html"],
+  ["human hair weft wholesale", "virgin-hair-weft-wholesale.html"],
 ];
 
 const RED_LINE_TERMS = [
   "manufacturing partners",
   "weftdirect-quote.apps.grok.bot",
+  "apps.grok.bot",
   "free sample",
   "7-day return",
   "money-back",
-  // Personal real name is assembled so the published checker file itself
-  // does not introduce a public hit for that name.
+  "guaranteed 613",
   ["Ja", "mes", " ", "Ku"].join(""),
   ["Ja", "mesKu"].join(""),
   ["渠", "文", "峰"].join(""),
 ];
 
 const failures = [];
+const reminders = [];
 
 function fail(message) {
   failures.push(message);
@@ -112,20 +158,14 @@ function typeList(node) {
   return Array.isArray(value) ? value.map(String) : [String(value)];
 }
 
-function hasProductSnippetField(node) {
-  return Boolean(node.offers || node.review || node.aggregateRating);
-}
-
 function walkJsonLd(node, file, trail) {
   if (Array.isArray(node)) {
     node.forEach((item, index) => walkJsonLd(item, file, `${trail}[${index}]`));
     return;
   }
   if (!node || typeof node !== "object") return;
-  if (typeList(node).includes("Product") && !hasProductSnippetField(node)) {
-    fail(
-      `${file}: bare Product JSON-LD at ${trail} is missing offers, review, or aggregateRating`
-    );
+  if (typeList(node).includes("Product") || typeList(node).includes("ProductGroup")) {
+    fail(`${file}: Product JSON-LD is not allowed at ${trail}`);
   }
   for (const [key, value] of Object.entries(node)) {
     walkJsonLd(value, file, `${trail}.${key}`);
@@ -182,6 +222,10 @@ function checkPage(file) {
       fail(`${file}: red-line term hit: ${term}`);
     }
   }
+
+  if (html.includes("virgin-vs-raw-remy-hair-wholesale-guide.html") && file !== REDIRECT_STUB) {
+    fail(`${file}: still links to the merged virgin-vs-raw guide`);
+  }
 }
 
 function walkHtmlFiles(dir, files = []) {
@@ -197,7 +241,7 @@ function walkHtmlFiles(dir, files = []) {
 function checkAllHtmlJsonLd() {
   for (const abs of walkHtmlFiles(ROOT)) {
     const rel = path.relative(ROOT, abs);
-    if (CONTENT_PAGES.includes(rel)) continue;
+    if (CONTENT_PAGES.includes(rel) || rel === REDIRECT_STUB || rel.startsWith("src/") || rel.startsWith("partials/")) continue;
     const html = fs.readFileSync(abs, "utf8");
     if (!html.includes("application/ld+json")) continue;
     checkJsonLdBlocks(rel, html);
@@ -207,7 +251,10 @@ function checkAllHtmlJsonLd() {
 function checkSitemap() {
   const xml = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
   const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-  if (locs.length !== 30) fail(`sitemap.xml has ${locs.length} URLs, expected 30`);
+  if (locs.length !== 29) fail(`sitemap.xml has ${locs.length} URLs, expected 29`);
+  if (locs.some((loc) => loc.includes("virgin-vs-raw-remy-hair-wholesale-guide.html"))) {
+    fail("sitemap.xml must not include the merged redirect URL");
+  }
   if (locs.some((loc) => loc.includes("google521b6c50400999b8"))) {
     fail("sitemap.xml must not include the Google verification file");
   }
@@ -222,8 +269,79 @@ function checkSitemap() {
   }
 }
 
-if (CONTENT_PAGES.length !== 30) {
-  fail(`Checker is configured for ${CONTENT_PAGES.length} pages, expected 30`);
+function checkRedirectStub() {
+  const file = path.join(ROOT, REDIRECT_STUB);
+  if (!fs.existsSync(file)) {
+    fail(`missing redirect stub ${REDIRECT_STUB}`);
+    return;
+  }
+  const html = fs.readFileSync(file, "utf8");
+  if (!html.includes('http-equiv="refresh"') || !html.includes(REDIRECT_TARGET)) {
+    fail(`${REDIRECT_STUB}: missing instant meta refresh to ${REDIRECT_TARGET}`);
+  }
+  if (!html.includes(`rel="canonical" href="${REDIRECT_TARGET}"`)) {
+    fail(`${REDIRECT_STUB}: canonical must point to ${REDIRECT_TARGET}`);
+  }
+  if (!/name="robots" content="noindex, follow"/.test(html)) {
+    fail(`${REDIRECT_STUB}: expected noindex, follow`);
+  }
+  if (!html.includes(`href="${REDIRECT_TARGET}"`) && !html.includes('href="raw-vs-virgin-remy-human-hair.html"')) {
+    fail(`${REDIRECT_STUB}: missing visible fallback link`);
+  }
+  if (/<script[\s>]/i.test(html) && !html.includes("application/ld+json")) {
+    fail(`${REDIRECT_STUB}: redirect must not rely on a JavaScript-only trap`);
+  }
+}
+
+function pagePathFromHref(fromFile, href) {
+  const cleaned = href.split("#")[0].split("?")[0];
+  if (!cleaned || /^(https?:|mailto:|tel:)/i.test(cleaned)) return null;
+  let rel;
+  if (cleaned.startsWith("/")) rel = cleaned.slice(1);
+  else rel = path.posix.normalize(path.posix.join(path.posix.dirname(fromFile), cleaned));
+  if (rel.endsWith("/")) rel += "index.html";
+  if (!rel.endsWith(".html") && fs.existsSync(path.join(ROOT, rel, "index.html"))) rel = `${rel}/index.html`;
+  return rel;
+}
+
+function contextualMain(html) {
+  const mainMatch = html.match(/<main[\s\S]*?<\/main>/i);
+  let main = mainMatch ? mainMatch[0] : html;
+  main = main.replace(/<section[^>]*id="(?:b2b-buying-guides|wholesale-buyer-solutions|core-wholesale-pages|buyer-guides|b2b-sourcing-pages|b2b-phase4-guides)"[\s\S]*?<\/section>/gi, "");
+  main = main.replace(/<a class="card card-link"[\s\S]*?<\/a>/gi, "");
+  main = main.replace(/<a class="photo-card"[\s\S]*?<\/a>/gi, "");
+  main = main.replace(/<div class="btn-row"[\s\S]*?<\/div>/gi, "");
+  return main;
+}
+
+function checkContextualLinks() {
+  for (const target of UNINDEXED_COMMERCIAL) {
+    const sources = new Set();
+    for (const source of INDEXED_PAGES) {
+      const html = fs.readFileSync(path.join(ROOT, source), "utf8");
+      const main = contextualMain(html);
+      for (const match of main.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/gi)) {
+        const resolved = pagePathFromHref(source, match[1]);
+        if (resolved === target) sources.add(source);
+      }
+    }
+    if (sources.size < 3) {
+      fail(`${target}: only ${sources.size} contextual body links from distinct indexed pages (need >= 3)`);
+    }
+  }
+}
+
+function checkKeywordReminders() {
+  for (const [keyword, file] of KEYWORD_PAGE_MAP) {
+    const html = fs.readFileSync(path.join(ROOT, file), "utf8").toLowerCase();
+    if (!html.includes(keyword)) {
+      reminders.push(`${file}: target keyword "${keyword}" is missing`);
+    }
+  }
+}
+
+if (CONTENT_PAGES.length !== 29) {
+  fail(`Checker is configured for ${CONTENT_PAGES.length} pages, expected 29`);
 }
 
 for (const file of CONTENT_PAGES) {
@@ -232,6 +350,11 @@ for (const file of CONTENT_PAGES) {
 }
 checkAllHtmlJsonLd();
 checkSitemap();
+checkRedirectStub();
+if (CONTENT_PAGES.every((file) => fs.existsSync(path.join(ROOT, file)))) {
+  checkContextualLinks();
+  checkKeywordReminders();
+}
 
 if (failures.length) {
   console.error(`SEO check failed with ${failures.length} issue(s):`);
@@ -239,10 +362,17 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log("SEO check passed for 30 content pages.");
+console.log("SEO check passed for 29 content pages + 1 redirect stub.");
 console.log(" - title length <= 60");
 console.log(" - meta description length 140-155");
 console.log(" - JSON-LD parses");
-console.log(" - no bare Product JSON-LD without offers, review, or aggregateRating");
+console.log(" - no Product JSON-LD");
 console.log(" - local links and image/srcset paths resolve");
 console.log(" - red-line terms: 0 hits");
+console.log(" - sitemap has 29 URLs and excludes the merged guide");
+console.log(" - redirect stub uses instant refresh, canonical, and noindex, follow");
+console.log(" - unindexed commercial pages have >= 3 contextual indexed-page links");
+if (reminders.length) {
+  console.log("Keyword reminders:");
+  for (const reminder of reminders) console.log(` - ${reminder}`);
+}

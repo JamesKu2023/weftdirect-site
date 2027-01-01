@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wholesale Human Hair Quote Request | WeftDirect</title>
-  <meta name="description" content="Request a wholesale human hair quote with product, length and texture. China factory-direct manufacturer; written spec and quote confirmation per order.">
+  <title>Wholesale Hair Quote Calculator &amp; Request | WeftDirect</title>
+  <meta name="description" content="Build a wholesale hair quote request by listing wefts, bundles or lace, calculating quantities and total weight, and requesting a written price from China.">
   <meta name="keywords" content="wholesale human hair quote, human hair RFQ, weft bundle quote request, OEM private label hair inquiry, China human hair manufacturer quote">
   <link rel="canonical" href="https://weftdirect.com/quote/">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#FAF8F5">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WeftDirect">
-  <meta property="og:title" content="Wholesale Human Hair Quote Request | WeftDirect">
-  <meta property="og:description" content="Request a wholesale human hair quote with product, length and texture. China factory-direct manufacturer; written spec and quote confirmation per order.">
+  <meta property="og:title" content="Wholesale Hair Quote Calculator &amp; Request | WeftDirect">
+  <meta property="og:description" content="Build a wholesale hair quote request by listing wefts, bundles or lace, calculating quantities and total weight, and requesting a written price from China.">
   <meta property="og:url" content="https://weftdirect.com/quote/">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://weftdirect.com/assets/og-weftdirect.jpg">
@@ -21,8 +21,8 @@
   <meta property="og:image:alt" content="WeftDirect — Human Hair Wholesale Supplier">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://weftdirect.com/assets/og-weftdirect.jpg">
-  <meta name="twitter:title" content="Wholesale Human Hair Quote Request | WeftDirect">
-  <meta name="twitter:description" content="Request a wholesale human hair quote with product, length and texture. China factory-direct manufacturer; written spec and quote confirmation per order.">
+  <meta name="twitter:title" content="Wholesale Hair Quote Calculator &amp; Request | WeftDirect">
+  <meta name="twitter:description" content="Build a wholesale hair quote request by listing wefts, bundles or lace, calculating quantities and total weight, and requesting a written price from China.">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-32x32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
@@ -46,7 +46,7 @@
       "@type": "ContactPage",
       "@id": "https://weftdirect.com/quote/#quotepage",
       "url": "https://weftdirect.com/quote/",
-      "name": "Wholesale Human Hair Quote Request",
+      "name": "Wholesale Hair Quote Calculator and Request",
       "description": "Static B2B quote form for sample orders, wholesale price lists and OEM private label human hair. Query parameters from the bundle calculator can prefill the request.",
       "isPartOf": {
         "@id": "https://weftdirect.com/#website"
@@ -120,10 +120,47 @@
           </ol>
         </nav>
         <p class="eyebrow">Sample &amp; Wholesale</p>
-        <h1>Wholesale Quote Request</h1>
-        <p class="lead">Send the product, length, texture and estimated quantity. Mack replies by email with a written quote. No login is required, and this page does not take payment.</p>
+        <h1>Wholesale Hair Quote Calculator and Request</h1>
+        <p class="lead">Use the wholesale hair quote calculator to list wefts, bundles or lace, total quantities and hair weight, then send the specification for a written quote. Mack replies by email. No login is required, and this page does not take payment.</p>
         <p class="muted">WeftDirect is an integrated China-based human hair manufacturer and direct wholesale supplier for overseas salons, wig stores, independent brands and wholesalers. Specifications and quotes are confirmed in writing for each order.</p>
         <p class="muted" id="prefill-note" hidden>Calculator or catalog specs from this link have been filled into the form. Review them, add your contact details, then open email or copy the request.</p>
+      </div>
+    </section>
+
+    <section class="section" id="quote-calculator" aria-labelledby="quote-calculator-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Wholesale hair quote calculator</p>
+          <h2 id="quote-calculator-heading">Add SKUs and Total Quantity and Weight</h2>
+          <p class="lead">Add one row for each hair specification. Enter the product type, length, texture, color, number of pieces and weight per piece. The calculator totals the pieces and estimates the hair weight, then prepares your specification for a written quote. Lace pieces can be listed separately by size and quantity.</p>
+        </div>
+        <p class="note">This calculator prepares your wholesale quantities for a written quote. Hair prices, sample charges, minimums and shipping are confirmed for each order.</p>
+        <div id="quote-sku-rows"></div>
+        <div class="btn-row">
+          <button class="btn btn-outline" type="button" id="quote-add-sku">Add another SKU</button>
+          <button class="btn btn-primary" type="button" id="quote-apply-calc">Add these totals to the quote request</button>
+        </div>
+        <div class="quote-calc-totals" aria-live="polite">
+          <div class="metric"><span>Hair pieces</span><strong id="quote-total-hair-pieces">30</strong></div>
+          <div class="metric"><span>Lace pieces</span><strong id="quote-total-lace-pieces">0</strong></div>
+          <div class="metric"><span>Hair grams</span><strong id="quote-total-grams">2500 g</strong></div>
+          <div class="metric"><span>Hair kilograms</span><strong id="quote-total-kg">2.5 kg</strong></div>
+        </div>
+        <p class="form-status" id="quote-calc-status" role="status" aria-live="polite" hidden></p>
+        <p class="small muted">Illustrative example: 20 bundles × 100 g = 2,000 g, plus 10 wefts × 50 g = 500 g, for 2.5 kg of hair. Five lace pieces stay listed as lace pieces and are not converted into hair weight.</p>
+        <noscript>
+          <p>JavaScript is off. You can still email <a href="mailto:sales@weftdirect.com">sales@weftdirect.com</a> with each SKU, piece count and weight, or copy the inquiry template below.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="compare-quotes">
+      <div class="container">
+        <div class="section-head">
+          <h2>How to Compare Wholesale Hair Quotes</h2>
+        </div>
+        <p>Compare quotes on the same basis: hair net weight, grade definition, packaging, freight and delivery time. Ask each supplier to state those points in writing for the SKU list you prepared.</p>
+        <p>For questions about an existing order or shipment, <a href="/contact.html">contact WeftDirect</a> and include your order confirmation reference.</p>
       </div>
     </section>
 
@@ -263,7 +300,7 @@ Other notes:</textarea>
               <button class="btn btn-outline" type="button" id="btn-copy-email">Copy sales@weftdirect.com</button>
             </div>
           </div>
-          <p class="small muted">Inquiry details are used only to reply to your request and are not sold. Every specification and quote is confirmed in writing for each order.</p>
+          <p class="small muted">Inquiry details are used only to reply to your request and are not sold. Read the <a href="/privacy.html">WeftDirect privacy policy</a>.</p>
           <p class="small"><a href="/bundle-calculator/">Estimate bundles with the calculator →</a><br><a href="/catalog.html#wefts">Browse wholesale wefts &amp; bundles →</a><br><a href="/catalog.html#lace">Browse 5x5 &amp; 13x4 HD lace →</a><br><a href="/contact.html">Contact page →</a></p>
         </aside>
       </div>
@@ -271,6 +308,8 @@ Other notes:</textarea>
   </main>
 <!-- include:footer -->
   <script src="/assets/main.js" defer></script>
+  <script src="/assets/quote-calculator.js" defer></script>
+  <script src="/assets/quote-calculator-ui.js" defer></script>
   <div class="mobile-quote-bar">
     <a class="btn btn-primary" href="/quote/">Get Wholesale Quote</a>
     <a class="btn btn-outline" href="mailto:sales@weftdirect.com">Email Sales</a>

@@ -135,6 +135,56 @@
     return clamp(n, 1, MAX_HEADS);
   }
 
+  function parseGramsPerBundle(value) {
+    if (value === undefined || value === null || value === "") return GRAMS_PER_BUNDLE;
+    var n = Number(value);
+    if (!isFinite(n) || n <= 0) return GRAMS_PER_BUNDLE;
+    return n;
+  }
+
+  function gramsToKilograms(grams) {
+    return Number(grams) / 1000;
+  }
+
+  function gramsToOunces(grams) {
+    return Number(grams) / 28.35;
+  }
+
+  function piecesForTargetWeight(targetGrams, gramsPerPiece) {
+    var target = Number(targetGrams);
+    var per = Number(gramsPerPiece);
+    if (!isFinite(target) || !isFinite(per) || per <= 0 || target < 0) {
+      return { ok: false, errors: ["Enter a target weight and a weight per piece greater than 0."] };
+    }
+    var pieces = Math.ceil(target / per);
+    return {
+      ok: true,
+      pieces: pieces,
+      gramsPerPiece: per,
+      targetGrams: target,
+      totalGrams: pieces * per,
+      kilograms: gramsToKilograms(pieces * per),
+      ounces: gramsToOunces(pieces * per)
+    };
+  }
+
+  function convertWeftWeight(quantity, gramsPerPiece) {
+    var qty = Number(quantity);
+    var per = parseGramsPerBundle(gramsPerPiece);
+    if (!isFinite(qty) || qty < 0) {
+      return { ok: false, errors: ["Enter a piece quantity of 0 or more."] };
+    }
+    var totalGrams = qty * per;
+    return {
+      ok: true,
+      quantity: qty,
+      gramsPerPiece: per,
+      totalGrams: totalGrams,
+      kilograms: gramsToKilograms(totalGrams),
+      ounces: gramsToOunces(totalGrams)
+    };
+  }
+
   function calculate(input) {
     var errors = [];
     var texture = TEXTURES[input && input.texture];
@@ -143,6 +193,7 @@
     var lengths = uniqueSortedLengths((input && input.lengths) || []);
     var buyerType = input && input.buyerType === "wholesale" ? "wholesale" : "single";
     var heads = parseHeads(buyerType, input && input.heads);
+    var gramsPerBundle = parseGramsPerBundle(input && input.gramsPerBundle);
 
     if (!texture) errors.push("Choose a hair texture.");
     if (!lace) errors.push("Choose a lace piece, or leave-out.");
@@ -157,8 +208,8 @@
     var raw = baseBundlesForLength(longest) + texture.adjust + lace.adjust + fullness.adjust;
     var bundlesPerHead = clamp(raw, MIN_BUNDLES_PER_HEAD, MAX_BUNDLES_PER_HEAD);
     var totalBundles = bundlesPerHead * heads;
-    var gramsPerHead = bundlesPerHead * GRAMS_PER_BUNDLE;
-    var totalGrams = totalBundles * GRAMS_PER_BUNDLE;
+    var gramsPerHead = bundlesPerHead * gramsPerBundle;
+    var totalGrams = totalBundles * gramsPerBundle;
     var breakdown = distributeBundles(lengths, bundlesPerHead);
 
     var result = {
@@ -172,14 +223,14 @@
       heads: heads,
       bundlesPerHead: bundlesPerHead,
       totalBundles: totalBundles,
-      gramsPerBundle: GRAMS_PER_BUNDLE,
+      gramsPerBundle: gramsPerBundle,
       gramsPerHead: gramsPerHead,
       totalGrams: totalGrams,
       breakdown: breakdown,
       breakdownText: formatBreakdown(breakdown, heads),
       lengthLabel: formatLengthList(lengths),
       notes: [
-        "Estimate uses a standard planning weight of 100 g per bundle. Packed weight is confirmed in writing for each order.",
+        "Estimate uses a planning weight of " + gramsPerBundle + " g per bundle. Packed weight is confirmed in writing for each order.",
         "Exact wholesale specifications and quotes are confirmed in writing per order."
       ]
     };
@@ -229,7 +280,7 @@
       "Heads / sets: " + result.heads,
       "Bundles per head: " + result.bundlesPerHead,
       "Total bundles: " + result.totalBundles,
-      "Estimated weight: " + result.totalGrams + " g (planning weight 100 g per bundle)",
+      "Estimated weight: " + result.totalGrams + " g (planning weight " + result.gramsPerBundle + " g per bundle)",
       "Suggested length breakdown: " + result.breakdownText,
       "Exact wholesale specs and quotes are confirmed in writing per order."
     ].join("\n");
@@ -249,6 +300,11 @@
     chartBundles: chartBundles,
     distributeBundles: distributeBundles,
     buildQuoteUrl: buildQuoteUrl,
-    uniqueSortedLengths: uniqueSortedLengths
+    uniqueSortedLengths: uniqueSortedLengths,
+    parseGramsPerBundle: parseGramsPerBundle,
+    convertWeftWeight: convertWeftWeight,
+    piecesForTargetWeight: piecesForTargetWeight,
+    gramsToKilograms: gramsToKilograms,
+    gramsToOunces: gramsToOunces
   };
 });

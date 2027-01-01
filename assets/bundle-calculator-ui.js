@@ -34,7 +34,8 @@
       lace: selectedValue("lace"),
       fullness: selectedValue("fullness"),
       buyerType: selectedValue("buyerType"),
-      heads: headsInput ? headsInput.value : 1
+      heads: headsInput ? headsInput.value : 1,
+      gramsPerBundle: (document.getElementById("grams-per-bundle") || {}).value
     };
   }
 
@@ -77,6 +78,11 @@
     setText("out-bundles-total", String(result.totalBundles));
     setText("out-grams-head", result.gramsPerHead + " g");
     setText("out-grams-total", result.totalGrams + " g");
+    setText("out-kg-total", (result.totalGrams / 1000).toFixed(3).replace(/\.?0+$/, "") + " kg");
+    var note = document.getElementById("calc-weight-note");
+    if (note) {
+      note.textContent = "Planning weight uses " + result.gramsPerBundle + " g per bundle. Packed weight, hair grade, color and availability are confirmed in writing for each order. This page does not quote a price.";
+    }
     setText("out-heads", String(result.heads));
     setText("out-breakdown", result.breakdownText);
     setText("out-summary", result.texture.label + " · " + result.lengthLabel + " · " + result.lace.label + " · " + result.fullness.label);
@@ -128,6 +134,29 @@
       render();
     });
   }
+
+  var weightQty = document.getElementById("weft-weight-qty");
+  var weightEach = document.getElementById("weft-weight-each");
+  var weightTarget = document.getElementById("weft-weight-target");
+  function renderWeftWeight() {
+    if (!weightQty || !weightEach) return;
+    var converted = calc.convertWeftWeight(weightQty.value, weightEach.value);
+    var reverse = weightTarget ? calc.piecesForTargetWeight(weightTarget.value, weightEach.value) : null;
+    var set = function (id, value) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = value;
+    };
+    if (converted.ok) {
+      set("weft-weight-grams", converted.totalGrams + " g");
+      set("weft-weight-kg", converted.kilograms.toFixed(3).replace(/\.?0+$/, "") + " kg");
+      set("weft-weight-oz", converted.ounces.toFixed(2) + " oz");
+    }
+    if (reverse && reverse.ok) set("weft-weight-pieces", String(reverse.pieces));
+  }
+  if (weightQty) weightQty.addEventListener("input", renderWeftWeight);
+  if (weightEach) weightEach.addEventListener("input", renderWeftWeight);
+  if (weightTarget) weightTarget.addEventListener("input", renderWeftWeight);
+  renderWeftWeight();
 
   render();
 })();
