@@ -252,8 +252,8 @@ function updateSitemap(pages, publishedChanges) {
 
 function main() {
   const config = JSON.parse(read(path.join(ROOT, "partials/pages.json")));
-  if (!Array.isArray(config.pages) || config.pages.length !== 30) {
-    throw new Error("partials/pages.json must list all 30 content pages");
+  if (!Array.isArray(config.pages) || config.pages.length !== 29) {
+    throw new Error("partials/pages.json must list all 29 content pages");
   }
 
   const publishedChanges = new Set();
@@ -264,6 +264,14 @@ function main() {
     if (changed) publishedChanges.add(page.file);
     console.log(`${changed ? "wrote" : "unchanged"} ${page.file}`);
   }
+
+  const redirectSrc = path.join(ROOT, "src/virgin-vs-raw-remy-hair-wholesale-guide.html");
+  const redirectOut = path.join(ROOT, "virgin-vs-raw-remy-hair-wholesale-guide.html");
+  if (!fs.existsSync(redirectSrc)) {
+    throw new Error("Missing redirect stub src/virgin-vs-raw-remy-hair-wholesale-guide.html");
+  }
+  const redirectChanged = writeIfChanged(redirectOut, read(redirectSrc));
+  console.log(`${redirectChanged ? "wrote" : "unchanged"} virgin-vs-raw-remy-hair-wholesale-guide.html (redirect stub)`);
 
   const sitemap = updateSitemap(config.pages, publishedChanges);
   console.log(`${sitemap.changed ? "wrote" : "unchanged"} sitemap.xml`);
