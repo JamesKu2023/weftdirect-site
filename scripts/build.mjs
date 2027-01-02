@@ -26,6 +26,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { renderRelatedGuides } from "../partials/related-guides.mjs";
+import { stripPartialNoindex } from "./partial-noindex.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITEMAP_PATH = path.join(ROOT, "sitemap.xml");
@@ -47,7 +48,7 @@ function currentAttr(isCurrent) {
 }
 
 function renderHeader(page) {
-  const template = read(path.join(ROOT, "partials/header.html"));
+  const template = stripPartialNoindex(read(path.join(ROOT, "partials/header.html")));
   const current = page.header.current;
   return template
     .replaceAll("{{assetPrefix}}", page.header.assetPrefix)
@@ -63,7 +64,7 @@ function renderHeader(page) {
 }
 
 function renderFooter(page) {
-  const template = read(path.join(ROOT, "partials/footer.html"));
+  const template = stripPartialNoindex(read(path.join(ROOT, "partials/footer.html")));
   const guidesHtml = page.footer.guides
     .map((guide) => `            <li><a href="${guide.href}">${guide.label}</a></li>`)
     .join("\n");
@@ -84,7 +85,7 @@ function renderPage(page) {
   html = html.replace("<!-- include:header -->", renderHeader(page));
   html = html.replace("<!-- include:footer -->", renderFooter(page));
   html = html.replace(/<!-- include:related-guides:(\d+) -->/g, (_, index) =>
-    renderRelatedGuides(page.file, Number(index))
+    stripPartialNoindex(renderRelatedGuides(page.file, Number(index)))
   );
   if (html.includes("<!-- include:")) {
     throw new Error(`Unresolved include left in ${page.file}`);

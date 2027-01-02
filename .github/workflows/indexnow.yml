@@ -18,7 +18,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Submit changed HTML URLs to IndexNow
+      - name: Submit changed canonical URLs to IndexNow
         env:
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
@@ -36,27 +36,43 @@ jobs:
             fi
           fi
 
-          mapfile -t CHANGED < <(git diff --name-only --diff-filter=AM "$BEFORE" "$AFTER" | grep -E '\.html$' | grep -vE '(^|/)google[^/]*\.html$' || true)
+          mapfile -t CHANGED < <(git diff --name-only --diff-filter=AM "$BEFORE" "$AFTER" | grep -E '\.html$' || true)
+
+          # sitemap.xml is the allowlist: partials/, src/, google*.html and redirect
+          # stubs are served by Pages but are not canonical URLs.
+          declare -A CANONICAL=()
+          while IFS= read -r loc; do
+            CANONICAL["$loc"]=1
+          done < <(grep -oP '<loc>\K[^<]+' sitemap.xml)
+          if [ "${#CANONICAL[@]}" -eq 0 ]; then
+            echo "No <loc> entries found in sitemap.xml."
+            exit 1
+          fi
 
           URLS=()
           for file in "${CHANGED[@]+"${CHANGED[@]}"}"; do
             [ -n "$file" ] || continue
             case "$file" in
               index.html)
-                URLS+=("https://weftdirect.com/")
+                url="https://weftdirect.com/"
                 ;;
               */index.html)
                 dir="${file%/index.html}"
-                URLS+=("https://weftdirect.com/${dir}/")
+                url="https://weftdirect.com/${dir}/"
                 ;;
               *.html)
-                URLS+=("https://weftdirect.com/${file}")
+                url="https://weftdirect.com/${file}"
                 ;;
             esac
+            if [ -n "${CANONICAL[$url]:-}" ]; then
+              URLS+=("$url")
+            else
+              echo "Skipping ${file}: not a canonical URL in sitemap.xml"
+            fi
           done
 
           if [ "${#URLS[@]}" -eq 0 ]; then
-            echo "No added or modified HTML content pages in this push; skipping IndexNow."
+            echo "No added or modified sitemap pages in this push; skipping IndexNow."
             exit 0
           fi
 

@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { PARTIAL_NOINDEX } from "./partial-noindex.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -143,7 +144,7 @@ function writeHeaderPartial() {
     </div>
   </header>
 `;
-  fs.writeFileSync(path.join(ROOT, "partials/header.html"), html);
+  fs.writeFileSync(path.join(ROOT, "partials/header.html"), PARTIAL_NOINDEX + html);
 }
 
 function writeFooterPartial() {
@@ -191,7 +192,7 @@ function writeFooterPartial() {
     </div>
   </footer>
 `;
-  fs.writeFileSync(path.join(ROOT, "partials/footer.html"), html);
+  fs.writeFileSync(path.join(ROOT, "partials/footer.html"), PARTIAL_NOINDEX + html);
 }
 
 function writeRelatedGuidesModule() {
@@ -291,7 +292,7 @@ export function defaultRelatedGuides(pageFile) {
       </div>
     </section>
 `;
-  fs.writeFileSync(path.join(ROOT, "partials/related-guides.html"), template);
+  fs.writeFileSync(path.join(ROOT, "partials/related-guides.html"), PARTIAL_NOINDEX + template);
 }
 
 function extractPage(page) {
@@ -327,7 +328,7 @@ function extractPage(page) {
   fs.mkdirSync(relatedDir, { recursive: true });
   related.forEach((section, index) => {
     const safe = page.file.replaceAll("/", "__");
-    fs.writeFileSync(path.join(relatedDir, `${safe}.${index}.html`), `${section.html}\n`);
+    fs.writeFileSync(path.join(relatedDir, `${safe}.${index}.html`), `${PARTIAL_NOINDEX}${section.html}\n`);
   });
 
   return {
