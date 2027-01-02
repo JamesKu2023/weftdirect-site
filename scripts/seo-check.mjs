@@ -2,11 +2,13 @@
 /**
  * Static SEO checks for the 29 published content pages plus the merge redirect stub.
  * Fails on title/description length, invalid JSON-LD, bare Product markup,
- * broken local links, red-line terms, sitemap count, or missing contextual links.
+ * FAQ markup that differs from the visible FAQ, broken local links, red-line
+ * terms, wrong robots directives, sitemap count, or missing contextual links.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { PARTIAL_NOINDEX } from "./partial-noindex.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -93,6 +95,7 @@ const RED_LINE_TERMS = [
   "weftdirect-quote.apps.grok.bot",
   "apps.grok.bot",
   "free sample",
+  "warranty",
   "7-day return",
   "money-back",
   "guaranteed 613",
@@ -185,6 +188,44 @@ function checkJsonLdBlocks(file, html) {
   });
 }
 
+function visibleText(html) {
+  return decodeEntities(html.replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();
+}
+
+function collectFaqMarkup(node, entries = []) {
+  if (Array.isArray(node)) node.forEach((item) => collectFaqMarkup(item, entries));
+  else if (node && typeof node === "object") {
+    if (typeList(node).includes("FAQPage")) {
+      for (const item of node.mainEntity || []) entries.push([item.name, item.acceptedAnswer?.text]);
+    }
+    Object.values(node).forEach((value) => collectFaqMarkup(value, entries));
+  }
+  return entries;
+}
+
+function checkFaqMatchesVisible(file, html) {
+  const visible = [
+    ...html.matchAll(/<details class="faq-item"[^>]*>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g),
+  ].map((match) => [visibleText(match[1]), visibleText(match[2])]);
+  const markup = [];
+  for (const block of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try {
+      collectFaqMarkup(JSON.parse(block[1]), markup);
+    } catch {
+      return;
+    }
+  }
+  if (visible.length !== markup.length) {
+    fail(`${file}: ${markup.length} FAQ JSON-LD entries but ${visible.length} visible FAQ entries`);
+    return;
+  }
+  markup.forEach(([question, answer], index) => {
+    if (question !== visible[index][0] || answer !== visible[index][1]) {
+      fail(`${file}: FAQ JSON-LD does not match the visible FAQ for "${visible[index][0]}"`);
+    }
+  });
+}
+
 function checkPage(file) {
   const html = fs.readFileSync(path.join(ROOT, file), "utf8");
   const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/);
@@ -206,6 +247,12 @@ function checkPage(file) {
   if (!canonicalMatch) fail(`${file}: missing canonical link`);
 
   checkJsonLdBlocks(file, html);
+  checkFaqMatchesVisible(file, html);
+
+  const robots = [...html.matchAll(/<meta name="robots" content="([^"]*)"/g)].map((match) => match[1]);
+  if (robots.length !== 1 || !robots[0].startsWith("index, follow")) {
+    fail(`${file}: expected exactly one "index, follow" robots meta, found ${JSON.stringify(robots)}`);
+  }
 
   for (const ref of collectRefs(html)) {
     if (ref.startsWith("#")) continue;
@@ -245,6 +292,18 @@ function checkAllHtmlJsonLd() {
     const html = fs.readFileSync(abs, "utf8");
     if (!html.includes("application/ld+json")) continue;
     checkJsonLdBlocks(rel, html);
+  }
+}
+
+function checkPartialsNoindex() {
+  for (const abs of walkHtmlFiles(path.join(ROOT, "partials"))) {
+    if (!fs.readFileSync(abs, "utf8").startsWith(PARTIAL_NOINDEX)) {
+      fail(`${path.relative(ROOT, abs)}: must start with the robots noindex line`);
+    }
+  }
+  const robotsTxt = fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8");
+  if (/^\s*disallow:\s*\/partials/im.test(robotsTxt)) {
+    fail("robots.txt must not block /partials/, or crawlers cannot read its noindex");
   }
 }
 
@@ -349,6 +408,7 @@ for (const file of CONTENT_PAGES) {
   else checkPage(file);
 }
 checkAllHtmlJsonLd();
+checkPartialsNoindex();
 checkSitemap();
 checkRedirectStub();
 if (CONTENT_PAGES.every((file) => fs.existsSync(path.join(ROOT, file)))) {
@@ -367,6 +427,8 @@ console.log(" - title length <= 60");
 console.log(" - meta description length 140-155");
 console.log(" - JSON-LD parses");
 console.log(" - no Product JSON-LD");
+console.log(" - FAQ JSON-LD matches the visible FAQ");
+console.log(" - content pages are index, follow; partials are noindex, nofollow");
 console.log(" - local links and image/srcset paths resolve");
 console.log(" - red-line terms: 0 hits");
 console.log(" - sitemap has 29 URLs and excludes the merged guide");
